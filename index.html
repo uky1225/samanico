@@ -2424,9 +2424,16 @@
       targetCtx.restore();
     }
 
-    function updateAndDrawPlayer(timeScale = 1) {
-      if (player.hitFlashTimer>0) player.hitFlashTimer=Math.max(0,player.hitFlashTimer-timeScale);
-      if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
+    function updateAndDrawPlayer(timeScale = 1, phase = 'both') {
+      const shouldUpdate = phase !== 'draw';
+      const shouldDraw = phase !== 'update';
+      if (shouldUpdate && player.hitFlashTimer>0) player.hitFlashTimer=Math.max(0,player.hitFlashTimer-timeScale);
+      if (shouldUpdate && (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE')) {
+        // 연속 충돌 판정을 위해 이번 프레임 이동 전 플레이어 위치를 보관합니다.
+        player.prevX = player.x;
+        player.prevY = player.y;
+        player.prevWidth = player.width;
+        player.prevHeight = player.height;
         if (isTouching) {
           const threshold = 0.5;
           if (touchXDelta > threshold) {
@@ -2482,6 +2489,7 @@
           });
         }
       }
+      if (!shouldDraw) return;
       if (player.trail.length > 0) {
         ctx.beginPath();
         ctx.moveTo(Math.round(player.trail[0].x), Math.round(player.trail[0].y));
@@ -2565,16 +2573,29 @@
       return (1-t)*(1-t)*(groundY+13) + 2*(1-t)*t*(groundY+8) + t*t*h;
     }
 
-    function updateAndDrawObstacles(timeScale, speed) {
+    function updateAndDrawObstacles(timeScale, speed, phase = 'both') {
+      const shouldUpdate = phase !== 'draw';
+      const shouldDraw = phase !== 'update';
       for (let i = 0; i < obstacles.length; i++) {
         let obs = obstacles[i];
-        if (obs.type === 'ground') {
+        if (shouldUpdate) {
+          // 장애물도 이동 전 좌표를 저장해 프레임 사이의 교차를 놓치지 않습니다.
+          obs.prevX = obs.x;
+          obs.prevY = obs.y;
+        }
+        if (shouldUpdate && obs.type === 'ground') {
           // 모든 크기의 지상 선인장은 실제 플레이 바닥선에 고정합니다.
           obs.groundAnchored = true;
           obs.y = groundY - obs.height;
         }
-        if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') obs.x -= speed * timeScale;
-        if(obs.type==='falling_rock' && score>3000) obs.y += Math.min(2.2,Math.max(0,(score-3000)/3000))*timeScale;
+        if (shouldUpdate && (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE')) obs.x -= speed * timeScale;
+        if(shouldUpdate && obs.type==='falling_rock' && score>3000) obs.y += Math.min(2.2,Math.max(0,(score-3000)/3000))*timeScale;
+        if(shouldUpdate && obs.type==='moving_shard') {
+          if(!Number.isFinite(obs.baseY)) obs.baseY=obs.y;
+          obs.y=obs.baseY+Math.sin(animationFrameCount*.09+(obs.phase||0))*12;
+        }
+        if (shouldUpdate && obs.x + obs.width < 0) { obstacles.splice(i,1); i--; continue; }
+        if (!shouldDraw) continue;
         const x = Math.round(obs.x);
         const y = Math.round(obs.y);
         ctx.save();
@@ -2640,7 +2661,7 @@
         } else if (obs.type === 'sand_vent') {
           ctx.fillStyle='#5c4037';ctx.fillRect(x,y+obs.height-10,obs.width,10);ctx.fillStyle='#e2a75e';ctx.shadowColor='#ffbd63';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(x+8,y+obs.height-10);ctx.quadraticCurveTo(x+obs.width*.5,y-24,x+obs.width-8,y+obs.height-10);ctx.closePath();ctx.fill();
         } else if (obs.type === 'moving_shard') {
-          const bob=Math.sin(animationFrameCount*.09+(obs.phase||0))*12;ctx.fillStyle='#2c7185';ctx.strokeStyle='#b8f5ee';ctx.lineWidth=2;ctx.shadowColor='#54eaff';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(x+obs.width/2,y+bob);ctx.lineTo(x+obs.width,y+obs.height/2+bob);ctx.lineTo(x+obs.width/2,y+obs.height+bob);ctx.lineTo(x,y+obs.height/2+bob);ctx.closePath();ctx.fill();ctx.stroke();obs.y+=Math.sin(animationFrameCount*.09+(obs.phase||0))*.18;
+          ctx.fillStyle='#2c7185';ctx.strokeStyle='#b8f5ee';ctx.lineWidth=2;ctx.shadowColor='#54eaff';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(x+obs.width/2,y);ctx.lineTo(x+obs.width,y+obs.height/2);ctx.lineTo(x+obs.width/2,y+obs.height);ctx.lineTo(x,y+obs.height/2);ctx.closePath();ctx.fill();ctx.stroke();
         } else {
           // 공중 수정 결정체: 밝은 면과 어두운 면이 갈라지는 보석
           const cx = x + obs.width / 2, cy = y + obs.height / 2;
@@ -2652,23 +2673,89 @@
         }
         ctx.restore();
         ctx.shadowBlur = 0;
-        if (obs.x + obs.width < 0) {
-          obstacles.splice(i, 1);
-          i--;
-        }
       }
     }
 
-    // 플레이어와 장애물의 최종 위치를 기준으로 충돌을 검사합니다.
-    // 이전에는 플레이어의 이동 전 위치에서만 검사해 빠르게 움직일 때 장애물을 통과할 수 있었습니다.
+    // 플레이어와 장애물의 프레임 사이 이동 경로까지 검사하는 연속 충돌 판정입니다.
+    // 상대 이동량을 기준으로 계산하므로 빠른 속도에서도 장애물이 플레이어를 통과하지 않습니다.
+    function getPlayerObstacleRect(source, previous = false) {
+      const x = previous ? (source.prevX ?? source.x) : source.x;
+      const y = previous ? (source.prevY ?? source.y) : source.y;
+      const width = previous ? (source.prevWidth ?? source.width) : source.width;
+      const height = previous ? (source.prevHeight ?? source.height) : source.height;
+      const scale = Math.max(0.2, Math.min(1, player.hitboxScale || 1));
+      return {
+        x: x + width * (1 - scale) / 2 + 4,
+        y: y + 4,
+        width: Math.max(1, width * scale - 8),
+        height: Math.max(1, height - 4)
+      };
+    }
+
+    function getObstacleCollisionRect(obs, previous = false) {
+      const rect = {
+        x: previous ? (obs.prevX ?? obs.x) : obs.x,
+        y: previous ? (obs.prevY ?? obs.y) : obs.y,
+        width: obs.width,
+        height: obs.height
+      };
+      // 모래 분출구의 모래 기둥은 본체보다 위로 솟으므로 실제 그림 범위에 맞춰 판정합니다.
+      if (obs.type === 'sand_vent') { rect.y -= 24; rect.height += 24; }
+      if (obs.type === 'ground') { rect.y -= 4; rect.height += 4; }
+      return rect;
+    }
+
+    function sweptAabbCollision(startA, endA, startB, endB) {
+      const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x &&
+        a.y < b.y + b.height && a.y + a.height > b.y;
+      if (overlaps(startA, startB) || overlaps(endA, endB)) return true;
+
+      // A의 B에 대한 상대 이동량. B를 정지시킨 것처럼 계산합니다.
+      const dx = (endA.x - startA.x) - (endB.x - startB.x);
+      const dy = (endA.y - startA.y) - (endB.y - startB.y);
+      let xEntry, xExit, yEntry, yExit;
+
+      if (dx > 0) {
+        xEntry = (startB.x - (startA.x + startA.width)) / dx;
+        xExit = (startB.x + startB.width - startA.x) / dx;
+      } else if (dx < 0) {
+        xEntry = (startB.x + startB.width - startA.x) / dx;
+        xExit = (startB.x - (startA.x + startA.width)) / dx;
+      } else {
+        if (startA.x + startA.width <= startB.x || startA.x >= startB.x + startB.width) return false;
+        xEntry = -Infinity; xExit = Infinity;
+      }
+
+      if (dy > 0) {
+        yEntry = (startB.y - (startA.y + startA.height)) / dy;
+        yExit = (startB.y + startB.height - startA.y) / dy;
+      } else if (dy < 0) {
+        yEntry = (startB.y + startB.height - startA.y) / dy;
+        yExit = (startB.y - (startA.y + startA.height)) / dy;
+      } else {
+        if (startA.y + startA.height <= startB.y || startA.y >= startB.y + startB.height) return false;
+        yEntry = -Infinity; yExit = Infinity;
+      }
+
+      const entryTime = Math.max(xEntry, yEntry);
+      const exitTime = Math.min(xExit, yExit);
+      return entryTime <= exitTime && exitTime >= 0 && entryTime <= 1;
+    }
+
     function checkPlayerObstacleCollisions(){
       if(gameState!=='PLAYING' && gameState!=='BOSS_BATTLE') return;
-      const hitPlayer=(player.hitboxScale&&player.hitboxScale<1)
-        ? {...player,x:player.x+player.width*(1-player.hitboxScale)/2,width:player.width*player.hitboxScale}
-        : player;
-      for(const obs of obstacles){
+      const playerStart = getPlayerObstacleRect(player, true);
+      const playerEnd = getPlayerObstacleRect(player, false);
+
+      // 뒤에서부터 순회하며 충돌한 장애물은 즉시 제거합니다.
+      // 무적/보호막으로 피해가 무효화된 경우에도 장애물이 캐릭터를 관통하며 남지 않습니다.
+      for(let i=obstacles.length-1;i>=0;i--){
+        const obs=obstacles[i];
         if(obs.type==='platform') continue;
-        if(checkCollision(hitPlayer,obs)){
+        const obstacleStart=getObstacleCollisionRect(obs,true);
+        const obstacleEnd=getObstacleCollisionRect(obs,false);
+        if(sweptAabbCollision(playerStart,playerEnd,obstacleStart,obstacleEnd)){
+          obstacles.splice(i,1);
           if(handlePlayerHit()) return;
         }
       }
@@ -3390,9 +3477,12 @@
           scoreTimer = 0;
         }
       }
-      updateAndDrawObstacles(timeScale, obstacleSpeed);
-      updateAndDrawPlayer(timeScale);
+      // 먼저 양쪽 이동을 갱신한 뒤 경로 충돌을 확인하고, 충돌한 장애물을 제거한 후 화면에 그립니다.
+      updateAndDrawObstacles(timeScale, obstacleSpeed, 'update');
+      updateAndDrawPlayer(timeScale, 'update');
       checkPlayerObstacleCollisions();
+      updateAndDrawObstacles(0, 0, 'draw');
+      updateAndDrawPlayer(timeScale, 'draw');
     }
 
     // 캐릭터 선택값은 자동 저장되며, 미리보기는 인게임과 동일한 drawPlayerSprite()를 사용합니다.
