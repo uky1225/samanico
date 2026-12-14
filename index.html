@@ -2158,6 +2158,13 @@
       if (rebindingAction) {
         e.preventDefault();
         const pressedKey = e.code;
+        const previousKey = keyBindings[rebindingAction];
+        // 이미 다른 동작에 배정된 키라면 두 동작의 키를 서로 맞바꿔서 한 키가 두 동작에 겹치지 않게 함
+        Object.keys(keyBindings).forEach(action => {
+          if (action !== rebindingAction && keyBindings[action] === pressedKey) {
+            keyBindings[action] = previousKey;
+          }
+        });
         keyBindings[rebindingAction] = pressedKey;
         localStorage.setItem('desert_odyssey_keys', JSON.stringify(keyBindings));
         rebindingAction = null;
@@ -2193,15 +2200,15 @@
         e.preventDefault();
         if (gameState === 'START' || gameState === 'GAMEOVER') startGame();
       }
-      if (e.code === keyBindings.moveLeft || e.code === 'ArrowLeft') {
+      if (e.code === keyBindings.moveLeft) {
         e.preventDefault();
         keyStates.moveLeft = true;
       }
-      if (e.code === keyBindings.moveRight || e.code === 'ArrowRight') {
+      if (e.code === keyBindings.moveRight) {
         e.preventDefault();
         keyStates.moveRight = true;
       }
-      if (e.code === keyBindings.jump || e.code === 'ArrowUp') {
+      if (e.code === keyBindings.jump) {
         e.preventDefault();
         if (gameState === 'START' || gameState === 'GAMEOVER') {
           if (recordSection.style.display !== 'none' && gameState === 'GAMEOVER') return;
@@ -2210,7 +2217,7 @@
           playerJump();
         }
       }
-      if (e.code === keyBindings.attack || e.code === 'Space') {
+      if (e.code === keyBindings.attack) {
         e.preventDefault();
         if (gameState === 'START' || gameState === 'GAMEOVER') {
           if (recordSection.style.display !== 'none' && gameState === 'GAMEOVER') return;
@@ -2220,7 +2227,7 @@
           else playerJump();
         }
       }
-      if (e.code === keyBindings.crouch || e.code === 'ArrowDown') {
+      if (e.code === keyBindings.crouch) {
         e.preventDefault();
         if ((gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') && !player.isCrouching) {
           player.isCrouching = true;
@@ -2230,7 +2237,7 @@
       }
     });
     document.addEventListener('keyup', (e) => {
-      if (e.code === keyBindings.crouch || e.code === 'ArrowDown') {
+      if (e.code === keyBindings.crouch) {
         e.preventDefault();
         if (player.isCrouching) {
           player.isCrouching = false;
@@ -2238,8 +2245,8 @@
           player.y -= (player.normalHeight - player.crouchHeight);
         }
       }
-      if (e.code === keyBindings.moveLeft || e.code === 'ArrowLeft') keyStates.moveLeft = false;
-      if (e.code === keyBindings.moveRight || e.code === 'ArrowRight') keyStates.moveRight = false;
+      if (e.code === keyBindings.moveLeft) keyStates.moveLeft = false;
+      if (e.code === keyBindings.moveRight) keyStates.moveRight = false;
     });
 
     function checkCollision(rect1, rect2) {
