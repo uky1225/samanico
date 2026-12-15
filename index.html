@@ -2271,12 +2271,17 @@
       ctx.save();
       ctx.font = 'bold 16px Arial, sans-serif';
       ctx.textAlign = 'left';
+      // 최대 체력(하트 칸 수)에 맞춰 검정 배경 패널 너비도 같이 늘려서, 하트가 패널 밖 빈 곳에 그려지지 않게 함
+      const heartStartX = 62, heartSpacing = 23;
+      const panelX = 18, panelMinWidth = 126;
+      const panelRight = heartStartX + (maxHp - 1) * heartSpacing + 26;
+      const panelWidth = Math.max(panelMinWidth, panelRight - panelX);
       ctx.fillStyle = 'rgba(20,15,18,.72)';
-      ctx.fillRect(18, VIRTUAL_HEIGHT - 48, 126, 31);
+      ctx.fillRect(panelX, VIRTUAL_HEIGHT - 48, panelWidth, 31);
       ctx.fillStyle = '#f6e4d2';
       ctx.fillText('HP', 28, VIRTUAL_HEIGHT - 27);
       for (let i = 0; i < maxHp; i++) {
-        const x = 62 + i * 23, y = VIRTUAL_HEIGHT - 33;
+        const x = heartStartX + i * heartSpacing, y = VIRTUAL_HEIGHT - 33;
         ctx.beginPath();
         ctx.moveTo(x, y + 7);
         ctx.bezierCurveTo(x - 13, y - 1, x - 10, y - 11, x - 2, y - 7);
