@@ -1,8 +1,15 @@
 {
   "name": "사마니코",
   "short_name": "Samanico",
+  "description": "화면 전체로 즐기는 사마니코 게임",
   "start_url": "./index.html",
-  "display": "standalone",
+  "scope": "./",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "display": "fullscreen",
+  "orientation": "landscape",
   "background_color": "#0b0c10",
   "theme_color": "#0b0c10",
   "icons": [
