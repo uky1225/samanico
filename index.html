@@ -1020,6 +1020,14 @@
       #startScreen.redesigned-lobby .lobby-actions .ui-button { font-size: 10px; }
     }
 
+
+    #returnLobbyConfirm { position:absolute; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,6,10,.82); backdrop-filter:blur(6px); }
+    #returnLobbyConfirm.hidden { display:none !important; }
+    #returnLobbyConfirm .confirm-panel { width:min(440px,92%); padding:28px 24px; text-align:center; color:#fceabb; background:linear-gradient(145deg,#302033,#111019); border:1px solid rgba(246,205,157,.55); }
+    #returnLobbyConfirm .confirm-panel h2 { margin:0 0 12px; font-size:clamp(21px,3cqmin,30px); }
+    #returnLobbyConfirm .confirm-panel p { color:#e8d0c3; line-height:1.6; }
+    #returnLobbyConfirm .confirm-actions { display:flex; justify-content:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+
     /* 버튼의 과한 그림자 제거: 버튼 윤곽과 색 대비로만 상태를 구분합니다. */
     button,
     .ui-button,
@@ -1036,6 +1044,190 @@
     .choice-chip.selected,
     .reward-card:hover {
       box-shadow: none !important;
+    }
+
+
+
+    /* 원래 3종 캐릭터 꾸미기: 미리보기와 선택 상태만 더 또렷하게 표시 */
+    #characterDesignScreen {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #characterDesignScreen .design-screen-heading p {
+      color: #e0d4c3;
+      font-size: 14px;
+    }
+    #characterDesignScreen .lobby-customize {
+      width: min(790px, 96%);
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid rgba(232, 196, 145, .48);
+      background: linear-gradient(145deg, rgba(30, 24, 28, .96), rgba(12, 13, 17, .96));
+      box-shadow: 0 18px 48px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.045);
+    }
+    #characterDesignScreen .section-label {
+      color: #e4bd8c;
+      font-size: 11px;
+      letter-spacing: .24em;
+    }
+    #characterDesignScreen .custom-preview-row {
+      justify-content: center;
+      align-items: center;
+      gap: clamp(20px, 4vw, 42px);
+      margin-top: 16px;
+    }
+    #characterDesignScreen .custom-preview {
+      width: 190px;
+      height: 210px;
+      flex: 0 0 190px;
+      border: 1px solid rgba(232,196,145,.35);
+      border-radius: 7px;
+      background: radial-gradient(ellipse at 50% 62%, rgba(225,174,117,.20), rgba(76,55,55,.12) 54%, rgba(5,7,10,.38) 100%);
+      box-shadow: inset 0 0 28px rgba(0,0,0,.28), 0 8px 20px rgba(0,0,0,.2);
+    }
+    #characterDesignScreen #customPreview {
+      width: 190px;
+      height: 205px;
+      max-width: 100%;
+      background: transparent;
+    }
+    #characterDesignScreen .custom-options {
+      width: min(420px, 100%);
+      max-width: 420px;
+    }
+    #characterDesignScreen .option-title {
+      margin: 4px 0 10px;
+      color: #f0dfc7;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    #characterDesignScreen .option-title small {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid rgba(232,196,145,.3);
+      border-radius: 99px;
+      color: #e7c493;
+      font-size: 11px;
+    }
+    #characterDesignScreen .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+    #characterDesignScreen .choice-chip {
+      min-height: 58px;
+      padding: 12px 7px;
+      border: 1px solid rgba(226,207,178,.42);
+      border-radius: 5px;
+      background: rgba(255,255,255,.055);
+      color: #e1d5c5;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+    }
+    #characterDesignScreen .choice-chip[data-character="0"]::before { content: "STYLE 01"; }
+    #characterDesignScreen .choice-chip[data-character="1"]::before { content: "STYLE 02"; }
+    #characterDesignScreen .choice-chip[data-character="2"]::before { content: "STYLE 03"; }
+    #characterDesignScreen .choice-chip::before {
+      display: block;
+      margin-bottom: 5px;
+      color: #ad9b83;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .18em;
+    }
+    #characterDesignScreen .choice-chip:hover {
+      border-color: #d7b47e;
+      background: rgba(196,168,121,.15);
+      color: #fff0d8;
+    }
+    #characterDesignScreen .choice-chip.selected {
+      border: 2px solid #e3b978;
+      padding: 11px 6px;
+      background: linear-gradient(145deg, rgba(191,143,83,.35), rgba(105,65,58,.3));
+      color: #fff1d8;
+      box-shadow: inset 0 0 0 1px rgba(255,239,208,.16), 0 0 0 2px rgba(227,185,120,.12);
+    }
+    #characterDesignScreen .choice-chip.selected::before { color: #f2cb91; }
+    #characterDesignScreen .choice-chip:focus-visible,
+    #characterDesignScreen #characterColor:focus-visible,
+    #characterDesignScreen .design-complete-button:focus-visible {
+      outline: 2px solid #ffe0a9;
+      outline-offset: 3px;
+    }
+    #characterDesignScreen .selected-character-label {
+      margin: 8px 0 15px;
+      padding: 8px 10px;
+      border-left: 3px solid #dcb47c;
+      background: rgba(220,180,124,.10);
+      color: #f0d3a9;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    #characterDesignScreen .color-control {
+      gap: 10px;
+      margin: 0;
+      color: #e4d6c3;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #characterDesignScreen .color-control input {
+      width: 48px;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid rgba(239,210,170,.6);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #characterDesignScreen .color-value {
+      color: #d8c5a8;
+      font: 11px Consolas, monospace;
+      letter-spacing: .06em;
+    }
+    #characterDesignScreen .custom-note {
+      margin-top: 15px;
+      color: #c0b29f;
+      font-size: 12px;
+    }
+    #characterDesignScreen .design-complete-button {
+      min-height: 44px;
+      min-width: 240px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    @media (max-width: 720px) {
+      #characterDesignScreen .lobby-customize { width: min(560px, 96%); padding: 14px; }
+      #characterDesignScreen .custom-preview-row { gap: 14px; }
+      #characterDesignScreen .custom-preview { width: 140px; height: 160px; flex-basis: 140px; }
+      #characterDesignScreen #customPreview { width: 140px; height: 155px; }
+      #characterDesignScreen .custom-options { max-width: 360px; }
+      #characterDesignScreen .choice-chip { min-height: 52px; padding: 9px 4px; font-size: 12px; }
+      #characterDesignScreen .choice-chip.selected { padding: 8px 3px; }
+    }
+    @media (max-width: 520px) and (orientation: portrait) {
+      #characterDesignScreen { justify-content: flex-start; }
+      #characterDesignScreen .custom-preview-row { flex-direction: column; gap: 12px; }
+      #characterDesignScreen .custom-preview { width: 128px; height: 142px; flex-basis: 142px; }
+      #characterDesignScreen #customPreview { width: 128px; height: 137px; }
+      #characterDesignScreen .custom-options { width: 100%; }
+      #characterDesignScreen .choice-row { gap: 6px; }
+      #characterDesignScreen .choice-chip { min-height: 48px; font-size: 11px; }
+      #characterDesignScreen .design-complete-button { min-width: 190px; }
+    }
+    @media (max-height: 560px) and (orientation: landscape) {
+      #characterDesignScreen { gap: 7px; padding: 8px 14px; }
+      #characterDesignScreen .design-screen-heading h1 { margin: 3px 0; font-size: 25px; }
+      #characterDesignScreen .design-screen-heading p { font-size: 11px; }
+      #characterDesignScreen .lobby-customize { padding: 10px 16px; }
+      #characterDesignScreen .custom-preview-row { margin-top: 6px; gap: 14px; }
+      #characterDesignScreen .custom-preview { width: 110px; height: 120px; flex-basis: 110px; }
+      #characterDesignScreen #customPreview { width: 110px; height: 115px; }
+      #characterDesignScreen .choice-chip { min-height: 46px; padding: 7px 4px; }
+      #characterDesignScreen .choice-chip.selected { padding: 6px 3px; }
+      #characterDesignScreen .selected-character-label { margin: 5px 0 8px; padding: 5px 8px; }
+      #characterDesignScreen .custom-note { margin-top: 7px; }
+      #characterDesignScreen .design-complete-button { min-height: 36px; margin-top: 0; padding: 7px 16px; }
     }
 
 </style>
@@ -1245,12 +1437,13 @@
             <canvas class="custom-preview" id="customPreview" width="240" height="260" aria-label="인게임 캐릭터와 동일한 미리보기"></canvas>
             <div class="custom-options">
               <div class="option-title">캐릭터 <small>3종</small></div>
-              <div class="choice-row" id="characterChoices">
-                <button class="choice-chip selected" data-character="0">기본형</button>
-                <button class="choice-chip" data-character="1">후드형</button>
-                <button class="choice-chip" data-character="2">여행자</button>
+              <div class="choice-row" id="characterChoices" aria-label="캐릭터 종류 선택">
+                <button class="choice-chip selected" type="button" data-character="0" aria-pressed="true">기본형</button>
+                <button class="choice-chip" type="button" data-character="1" aria-pressed="false">후드형</button>
+                <button class="choice-chip" type="button" data-character="2" aria-pressed="false">여행자</button>
               </div>
-              <label class="color-control">캐릭터 색상 <input type="color" id="characterColor" value="#f2eee5"></label>
+              <div id="selectedCharacterLabel" class="selected-character-label" role="status" aria-live="polite">현재 선택: 기본형</div>
+              <label class="color-control">캐릭터 색상 <input type="color" id="characterColor" value="#f2eee5" aria-label="캐릭터 색상 선택"><span id="characterColorValue" class="color-value">#F2EEE5</span></label>
             </div>
           </div>
           <div class="custom-note">캐릭터 모양과 색상은 자동 저장됩니다.</div>
@@ -1347,6 +1540,17 @@
       </div>
     </div>
 
+    <div id="returnLobbyConfirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="returnLobbyTitle">
+      <div class="confirm-panel">
+        <h2 id="returnLobbyTitle">로비로 돌아가시겠습니까?</h2>
+        <p>현재 진행 중인 게임은 종료됩니다.</p>
+        <div class="confirm-actions">
+          <button id="confirmReturnLobbyBtn" class="ui-button">로비로 돌아가기</button>
+          <button id="cancelReturnLobbyBtn" class="ui-button secondary">계속 플레이</button>
+        </div>
+      </div>
+    </div>
+
     <div id="gameOverScreen" class="overlayScreen hidden">
       <h1>여정 종료</h1>
       <p id="finalScoreText" style="font-size: clamp(20px, 3.2cqmin, 30px); font-weight: bold; color: #ffe600; margin-bottom: 18px;">달성한 점수 : 0</p>
@@ -1408,6 +1612,8 @@
     const skipSaveBtn = document.getElementById('skipSaveBtn');
     let gameState = 'START';
     let animationId;
+    // ESC 확인창이 열려 있는 동안 이전 게임 상태를 보존하고 게임 루프를 완전히 정지합니다.
+    let pausedGameState = null;
     let score = 0;
     let lastTime = 0;
     let animationFrameCount = 0;
@@ -2158,6 +2364,11 @@
       if (rebindingAction) {
         e.preventDefault();
         const pressedKey = e.code;
+        if (pressedKey === 'Escape' || pressedKey === 'Tab' || pressedKey.startsWith('F')) {
+          rebindingAction = null;
+          updateRebindButtonsUI();
+          return;
+        }
         const previousKey = keyBindings[rebindingAction];
         // 이미 다른 동작에 배정된 키라면 두 동작의 키를 서로 맞바꿔서 한 키가 두 동작에 겹치지 않게 함
         Object.keys(keyBindings).forEach(action => {
@@ -2170,6 +2381,19 @@
         rebindingAction = null;
         updateRebindButtonsUI();
         updateControlInfoUI();
+        return;
+      }
+      const gameIsActive = gameState === 'PLAYING' || gameState === 'BOSS_BATTLE';
+      const isConfiguredGameKey = Object.values(keyBindings).includes(e.code);
+      if (gameIsActive && (isConfiguredGameKey || ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code) ||
+          e.ctrlKey || e.metaKey || e.key === 'F5' || e.key === 'F6' || e.key === 'F11')) {
+        e.preventDefault();
+      }
+      if (!document.getElementById('returnLobbyConfirm').classList.contains('hidden')) {
+        if (e.code === 'Escape' || e.key === 'Escape') {
+          e.preventDefault();
+          document.getElementById('cancelReturnLobbyBtn').click();
+        }
         return;
       }
       if (!howToPlayScreen.classList.contains('hidden')) {
@@ -2190,15 +2414,18 @@
         return;
       }
       if (e.code === 'Escape' || e.key === 'Escape') {
+        e.preventDefault();
         if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
-          resetToStartScreen();
+          // 확인창이 표시되는 즉시 게임 업데이트를 멈춥니다. 계속 플레이를 누르면 같은 상태로 재개합니다.
+          pausedGameState = gameState;
+          cancelAnimationFrame(animationId);
+          animationId = null;
+          keyStates.moveLeft = false;
+          keyStates.moveRight = false;
+          document.getElementById('returnLobbyConfirm').classList.remove('hidden');
+          document.getElementById('cancelReturnLobbyBtn').focus();
           return;
         }
-      }
-      if (e.code === 'Enter' || e.key === 'Enter') {
-        if (gameState === 'GAMEOVER' && recordSection.style.display !== 'none') return;
-        e.preventDefault();
-        if (gameState === 'START' || gameState === 'GAMEOVER') startGame();
       }
       if (e.code === keyBindings.moveLeft) {
         e.preventDefault();
@@ -2210,22 +2437,14 @@
       }
       if (e.code === keyBindings.jump) {
         e.preventDefault();
-        if (gameState === 'START' || gameState === 'GAMEOVER') {
-          if (recordSection.style.display !== 'none' && gameState === 'GAMEOVER') return;
-          startGame();
-        } else {
+        if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
           playerJump();
         }
       }
       if (e.code === keyBindings.attack) {
         e.preventDefault();
-        if (gameState === 'START' || gameState === 'GAMEOVER') {
-          if (recordSection.style.display !== 'none' && gameState === 'GAMEOVER') return;
-          startGame();
-        } else {
-          if (gameState === 'BOSS_BATTLE') playerShoot();
-          else playerJump();
-        }
+        if (gameState === 'BOSS_BATTLE') playerShoot();
+        else if (gameState === 'PLAYING') playerJump();
       }
       if (e.code === keyBindings.crouch) {
         e.preventDefault();
@@ -2768,7 +2987,7 @@
         const obstacleEnd=getObstacleCollisionRect(obs,false);
         if(sweptAabbCollision(playerStart,playerEnd,obstacleStart,obstacleEnd)){
           obstacles.splice(i,1);
-          if(handlePlayerHit()) return;
+          if(handlePlayerHit(1, true)) return;
         }
       }
     }
@@ -3507,6 +3726,11 @@
       const savedType = Number(localStorage.getItem('samanico_character') || 0);
       const ch = Number.isInteger(savedType) && savedType >= 0 && savedType <= 2 ? savedType : 0;
       if (characterColorInput) characterColorInput.value = cc;
+      const colorValueLabel = document.getElementById('characterColorValue');
+      if (colorValueLabel) colorValueLabel.textContent = cc.toUpperCase();
+      const selectedName = ['기본형', '후드형', '여행자'][ch];
+      const selectedNameLabel = document.getElementById('selectedCharacterLabel');
+      if (selectedNameLabel) selectedNameLabel.textContent = `현재 선택: ${selectedName}`;
       if (customPreviewCtx && customPreview) {
         customPreviewCtx.clearRect(0, 0, customPreview.width, customPreview.height);
         const spriteScale = Math.min((customPreview.width - 54) / 22, (customPreview.height - 52) / 38);
@@ -3518,12 +3742,36 @@
         drawPlayerSprite(customPreviewCtx, 0, 0, 22, 38, cc, ch);
         customPreviewCtx.restore();
       }
-      document.querySelectorAll('#characterChoices [data-character]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.character)===ch));
+      document.querySelectorAll('#characterChoices [data-character]').forEach(b=>{
+        const active = Number(b.dataset.character) === ch;
+        b.classList.toggle('selected', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
     }
     document.querySelectorAll('#characterChoices [data-character]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();localStorage.setItem('samanico_character',String(b.dataset.character));refreshAppearance();}));
     characterColorInput.addEventListener('input',e=>{localStorage.setItem('samanico_character_color',e.target.value);refreshAppearance();});
     [characterColorInput].forEach(el=>['click','pointerdown','touchstart'].forEach(type=>el.addEventListener(type,e=>e.stopPropagation())));
     document.querySelectorAll('.choice-chip').forEach(el=>['click','pointerdown','touchstart'].forEach(type=>el.addEventListener(type,e=>e.stopPropagation())));
+    const returnLobbyConfirm = document.getElementById('returnLobbyConfirm');
+    document.getElementById('confirmReturnLobbyBtn').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      pausedGameState = null;
+      returnLobbyConfirm.classList.add('hidden');
+      resetToStartScreen();
+    });
+    document.getElementById('cancelReturnLobbyBtn').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      returnLobbyConfirm.classList.add('hidden');
+      // 멈춰 둔 게임 상태를 복구하고 새 기준 시각으로 루프를 재개해 일시정지 중 시간은 계산하지 않습니다.
+      if (pausedGameState && (pausedGameState === 'PLAYING' || pausedGameState === 'BOSS_BATTLE')) {
+        gameState = pausedGameState;
+        pausedGameState = null;
+        lastTime = performance.now();
+        animationId = requestAnimationFrame(loop);
+      } else {
+        pausedGameState = null;
+      }
+    });
     document.getElementById('beginGameBtn').addEventListener('click',e=>{e.stopPropagation();startGame();});
     refreshAppearance();
     const openCharacterDesignBtn=document.getElementById('openCharacterDesignBtn');
@@ -3556,12 +3804,14 @@
     });
 
     function startGame() {
+      pausedGameState = null;
       if (!characterDesignScreen.classList.contains('hidden')) return;
       if (gameState === 'GAMEOVER' && recordSection.style.display !== 'none' && recordSection.style.display !== '') return;
       if (!howToPlayScreen.classList.contains('hidden') || !settingsScreen.classList.contains('hidden') || !globalNoticeScreen.classList.contains('hidden')) return;
       initAudio();
       startBGM();
       gameState = 'PLAYING';
+      document.getElementById('returnLobbyConfirm')?.classList.add('hidden');
       score = 0;
       dayCycleStartScore = 0;
       baseGameSpeed = 4.3;
@@ -3620,7 +3870,11 @@
     }
 
     function resetToStartScreen() {
+      pausedGameState = null;
+      cancelAnimationFrame(animationId);
+      animationId = null;
       gameState = 'START';
+      document.getElementById('returnLobbyConfirm')?.classList.add('hidden');
       cancelAnimationFrame(animationId);
       startScreen.classList.remove('hidden');
       gameOverScreen.classList.add('hidden');
