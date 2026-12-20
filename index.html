@@ -120,6 +120,29 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
+    /* 모든 화면에서 브라우저가 터치한 요소에 표시하는 기본 파란 하이라이트를 제거합니다.
+       키보드로 이동할 때의 :focus-visible 표시와 게임의 자체 선택 효과는 유지합니다. */
+    *,
+    *::before,
+    *::after {
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    /* 마우스/터치로 누른 뒤 남는 기본 포커스 테두리만 숨기고,
+       키보드 탐색 시 표시되는 포커스는 그대로 둡니다. */
+    :focus:not(:focus-visible) {
+      outline: none !important;
+    }
+
+    /* 텍스트를 드래그했을 때 기본 파란 선택 배경이 화면에 남지 않도록 합니다. */
+    ::selection {
+      color: inherit;
+      background: transparent;
+    }
+    ::-moz-selection {
+      color: inherit;
+      background: transparent;
+    }
     html,
     body {
       touch-action: none;
