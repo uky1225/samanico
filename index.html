@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Samanico">
 
@@ -29,26 +30,22 @@
         .then((reg) => {
           console.log("오프라인 모드 활성화됨 (서비스 워커 등록 완료)");
           swRegistration = reg;
+          // 업데이트가 설치되어도 현재 화면을 강제로 새로고침하지 않습니다.
+          // updatefound + controllerchange의 중복 reload로 인한 흰색 깜빡임을 방지합니다.
           reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (newWorker) {
               newWorker.addEventListener('statechange', () => {
                 if (newWorker.state === 'activated') {
-                  console.log("[PWA] 새 서비스 워커가 활성화되었습니다. 새로고침을 실행합니다.");
-                  window.location.reload();
+                  console.log("[PWA] 새 서비스 워커가 준비되었습니다. 다음 실행 또는 새로고침부터 적용됩니다.");
                 }
               });
             }
           });
         })
         .catch(err => console.error("서비스 워커 등록 실패:", err));
-      let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          console.log("[PWA] 업데이트 반영을 위해 브라우저를 다시 로드합니다.");
-          window.location.reload();
-        }
+        console.log("[PWA] 새 서비스 워커가 페이지를 제어합니다. 강제 새로고침은 생략합니다.");
       });
     }
     async function checkForUpdates() {
@@ -74,7 +71,7 @@
             console.log("서비스 워커 최신 자원 다운로드 강제 유도 중...");
             await swRegistration.update();
           } else {
-            window.location.reload();
+            console.log("새 버전이 확인되었습니다. 강제 새로고침은 생략합니다.");
           }
         }
         if (currentModified) lastModified = currentModified;
@@ -1052,20 +1049,6 @@
     #returnLobbyConfirm .confirm-panel p { color:#e8d0c3; line-height:1.5; }
     #returnLobbyConfirm .confirm-actions { display:flex; justify-content:center; gap:12px; margin-top:18px; flex-wrap:wrap; }
     .pause-kicker { margin-bottom:7px; color:#d7ad78; font:10px Arial,sans-serif; letter-spacing:.3em; }
-    .pause-score-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0; padding:12px 16px; background:rgba(255,255,255,.055); border:1px solid rgba(239,207,157,.22); text-align:left; }
-    .pause-score-summary span { color:#d9c7b5; font-size:13px; }
-    .pause-score-summary strong { color:#ffe39c; font:700 clamp(24px,3.5cqmin,34px)/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
-    .pause-record-box { padding:14px; border:1px solid rgba(239,207,157,.2); background:rgba(0,0,0,.16); text-align:left; }
-    .pause-record-box > label { display:block; margin-bottom:8px; color:#f1dfc4; font-size:13px; font-weight:700; }
-    .pause-record-box > label small { color:#bcae9e; font-size:11px; font-weight:400; }
-    .pause-record-controls { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
-    #pauseSaveScoreBtn { margin:0; white-space:nowrap; }
-    .pause-score-status { min-height:18px; margin:8px 0 0 !important; color:#c9b99f !important; font-size:11px; }
-    .pause-record-history { margin-top:12px; }
-    .pause-record-history h3 { margin:0 0 7px; color:#d9bd8b; font-size:12px; }
-    #pauseRecordList { display:flex; flex-direction:column; gap:5px; max-height:112px; overflow:auto; margin:0; padding:0; list-style:none; }
-    #pauseRecordList li { display:flex; justify-content:space-between; gap:12px; padding:6px 8px; color:#d9cbbc; background:rgba(255,255,255,.045); font-size:11px; }
-    #pauseRecordList li strong { color:#ffe29a; font:700 12px Arial,sans-serif; }
 
     /* 버튼의 과한 그림자 제거: 버튼 윤곽과 색 대비로만 상태를 구분합니다. */
     button,
@@ -1269,7 +1252,104 @@
       #characterDesignScreen .design-complete-button { min-height: 36px; margin-top: 0; padding: 7px 16px; }
     }
 
-</style>
+
+
+    /* 사막의 일지: 고정 크기 설명창 + 게임 배경과 어울리는 스크롤바 */
+    #howToPlayScreen {
+      justify-content: center;
+      gap: clamp(8px, 1.35vh, 14px);
+      padding: clamp(12px, 2.2vh, 24px);
+      overflow: hidden;
+    }
+    #howToPlayScreen > h1 {
+      flex: 0 0 auto;
+      margin: 0;
+      font-size: clamp(25px, 4.3vh, 42px);
+      line-height: 1.2;
+    }
+    #howToPlayScreen .manual-content {
+      flex: 0 1 auto;
+      width: min(740px, 88vw);
+      height: 46vh;
+      min-height: 170px;
+      max-height: 460px;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(14px, 2.1vh, 22px) clamp(16px, 2.2vw, 26px);
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #a77c50 rgba(15, 10, 19, .94);
+      scrollbar-gutter: stable;
+      border: 1px solid rgba(224, 185, 132, .48) !important;
+      border-radius: 5px;
+      background:
+        linear-gradient(145deg, rgba(47, 29, 44, .97), rgba(14, 12, 21, .97)) !important;
+      box-shadow:
+        inset 0 1px rgba(255, 238, 208, .08),
+        inset 0 0 34px rgba(8, 5, 13, .38),
+        0 14px 34px rgba(0, 0, 0, .48) !important;
+      text-align: left;
+      line-height: 1.68;
+      scroll-behavior: smooth;
+    }
+    #howToPlayScreen .manual-content p {
+      margin: 0 0 13px;
+      color: #e9dfd1;
+      font-size: clamp(13px, 1.75vh, 16px);
+      line-height: 1.72;
+      overflow-wrap: anywhere;
+    }
+    #howToPlayScreen .manual-content p:last-child {
+      margin-bottom: 2px;
+    }
+    #howToPlayScreen .manual-content strong {
+      color: #e9c48e;
+    }
+    #howToPlayScreen .manual-content::-webkit-scrollbar {
+      width: 10px;
+    }
+    #howToPlayScreen .manual-content::-webkit-scrollbar-track {
+      margin: 7px 2px;
+      border: 1px solid rgba(210, 173, 124, .12);
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(12, 9, 16, .96), rgba(27, 17, 29, .96));
+      box-shadow: inset 1px 0 3px rgba(0, 0, 0, .65);
+    }
+    #howToPlayScreen .manual-content::-webkit-scrollbar-thumb {
+      min-height: 34px;
+      border: 2px solid rgba(20, 13, 21, .96);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #d0ad78 0%, #a4774e 48%, #684333 100%);
+      box-shadow: inset 0 1px rgba(255, 238, 205, .36), 0 1px 3px rgba(0, 0, 0, .55);
+    }
+    #howToPlayScreen .manual-content::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #e0c18f 0%, #b58a5d 48%, #80563c 100%);
+    }
+    #howToPlayScreen > #closeHowToPlayBtn {
+      flex: 0 0 auto;
+      min-width: 112px;
+      margin: 0;
+      padding: 10px 26px;
+      font-size: clamp(14px, 1.8vh, 17px);
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      #howToPlayScreen { gap: 6px; padding: 7px 12px; }
+      #howToPlayScreen > h1 { font-size: clamp(22px, 6vh, 30px); }
+      #howToPlayScreen .manual-content {
+        height: 41vh;
+        min-height: 125px;
+        max-height: 230px;
+        padding: 10px 14px;
+      }
+      #howToPlayScreen .manual-content p { font-size: 12px; margin-bottom: 9px; }
+      #howToPlayScreen > #closeHowToPlayBtn { padding: 7px 20px; }
+    }
+
+  </style>
 </head>
 
 <body>
@@ -1583,21 +1663,6 @@
         <div class="pause-kicker">PAUSED</div>
         <h2 id="returnLobbyTitle">일시정지</h2>
         <p id="pauseReasonText">게임이 일시정지되었습니다.</p>
-        <div class="pause-score-summary">
-          <span>일시정지 기준 현재 점수</span>
-          <strong id="pauseSnapshotScore">0</strong>
-        </div>
-        <div class="pause-record-box">
-          <label>현재 일시정지 점수 기록</label>
-          <div class="pause-record-controls">
-            <button id="pauseSaveScoreBtn" class="ui-button" type="button">현재 점수 기록 저장</button>
-          </div>
-          <p id="pauseScoreStatus" class="pause-score-status" aria-live="polite">일시정지한 순간의 점수를 이 기기에 저장합니다.</p>
-          <div class="pause-record-history">
-            <h3>저장된 점수 기록</h3>
-            <ul id="pauseRecordList"><li>저장된 기록이 없습니다.</li></ul>
-          </div>
-        </div>
         <div class="confirm-actions">
           <button id="cancelReturnLobbyBtn" class="ui-button">계속 플레이</button>
           <button id="confirmReturnLobbyBtn" class="ui-button secondary">로비로 돌아가기</button>
@@ -1669,13 +1734,9 @@
     // ESC 확인창이 열려 있는 동안 이전 게임 상태를 보존하고 게임 루프를 완전히 정지합니다.
     let pausedGameState = null;
     let score = 0;
-    const pauseScoreSnapshotUI = document.getElementById('pauseSnapshotScore');
-    const pauseScoreStatusUI = document.getElementById('pauseScoreStatus');
-    const pauseRecordListUI = document.getElementById('pauseRecordList');
-    const pauseSaveScoreBtn = document.getElementById('pauseSaveScoreBtn');
-    const pauseScoreRecordsKey = 'samanico_pause_score_records';
+    // 이전 버전의 ESC 일시정지 점수 기록 데이터만 정리합니다. 게임 종료 점수/명예의 전당 기록은 유지됩니다.
+    try { localStorage.removeItem('samanico_pause_score_records'); } catch (_) {}
     try { localStorage.removeItem('samanico_timer_seconds'); localStorage.removeItem('samanico_timer_minutes'); } catch (_) {}
-    let pauseScoreSnapshot = 0;
     let lastTime = 0;
     let animationFrameCount = 0;
     let spawnTimer = 0;
@@ -3723,41 +3784,9 @@
       progressMarker.style.left = `${progressPercent}%`;
     }
 
-    function readPauseScoreRecords() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(pauseScoreRecordsKey) || '[]');
-        return Array.isArray(parsed) ? parsed.filter(item => item && Number.isFinite(Number(item.score))) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function renderPauseScoreRecords() {
-      if (!pauseRecordListUI) return;
-      pauseRecordListUI.replaceChildren();
-      const records = readPauseScoreRecords();
-      if (!records.length) {
-        const empty = document.createElement('li');
-        empty.textContent = '저장된 기록이 없습니다.';
-        pauseRecordListUI.appendChild(empty);
-        return;
-      }
-      records.slice(0, 8).forEach(record => {
-        const item = document.createElement('li');
-        const date = document.createElement('span');
-        const points = document.createElement('strong');
-        const parsedDate = new Date(record.recordedAt || Date.now());
-        date.textContent = Number.isNaN(parsedDate.getTime()) ? '기록' : parsedDate.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-        points.textContent = `${Number(record.score).toLocaleString('ko-KR')}점`;
-        item.append(date, points);
-        pauseRecordListUI.appendChild(item);
-      });
-    }
-
     function pauseGame() {
       if (!['PLAYING', 'BOSS_BATTLE', 'ITEM_SELECT'].includes(gameState)) return;
       pausedGameState = gameState;
-      pauseScoreSnapshot = Math.max(0, Math.floor(Number(score) || 0));
       keyStates.moveLeft = false;
       keyStates.moveRight = false;
       isTouching = false;
@@ -3765,39 +3794,13 @@
       cancelAnimationFrame(animationId);
       animationId = null;
 
-      if (pauseScoreSnapshotUI) pauseScoreSnapshotUI.textContent = pauseScoreSnapshot.toLocaleString('ko-KR');
-      if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = '일시정지한 순간의 점수를 이 기기에 저장할 수 있습니다.';
-      if (pauseSaveScoreBtn) {
-        pauseSaveScoreBtn.disabled = false;
-        pauseSaveScoreBtn.textContent = '현재 점수 기록 저장';
-      }
-
       const reasonText = document.getElementById('pauseReasonText');
-      if (reasonText) reasonText.textContent = '게임이 일시정지되었습니다. 현재 점수를 기록하거나 계속 플레이할 수 있습니다.';
+      if (reasonText) reasonText.textContent = '게임이 일시정지되었습니다.';
       const continueButton = document.getElementById('cancelReturnLobbyBtn');
       if (continueButton) continueButton.textContent = '계속 플레이';
-      renderPauseScoreRecords();
       document.getElementById('returnLobbyConfirm').classList.remove('hidden');
       continueButton?.focus();
     }
-
-    if (pauseSaveScoreBtn) pauseSaveScoreBtn.addEventListener('click', () => {
-      const pauseDialog = document.getElementById('returnLobbyConfirm');
-      if (!pauseDialog || pauseDialog.classList.contains('hidden')) return;
-      const value = pauseScoreSnapshot;
-      const records = readPauseScoreRecords();
-      records.unshift({ score: value, snapshotScore: value, recordedAt: new Date().toISOString(), reason: 'manual' });
-      try {
-        localStorage.setItem(pauseScoreRecordsKey, JSON.stringify(records.slice(0, 30)));
-        if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = `${value.toLocaleString('ko-KR')}점을 일시정지 기록으로 저장했습니다.`;
-        pauseSaveScoreBtn.disabled = true;
-        pauseSaveScoreBtn.textContent = '기록 저장 완료';
-        renderPauseScoreRecords();
-      } catch (error) {
-        console.error('일시정지 점수 기록 저장 실패:', error);
-        if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = '저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.';
-      }
-    });
 
     function loop(timestamp) {
       if (gameState !== 'GAMEOVER' && gameState !== 'START') {
