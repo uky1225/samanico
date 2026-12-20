@@ -1025,10 +1025,25 @@
 
     #returnLobbyConfirm { position:absolute; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,6,10,.82); backdrop-filter:blur(6px); }
     #returnLobbyConfirm.hidden { display:none !important; }
-    #returnLobbyConfirm .confirm-panel { width:min(440px,92%); padding:28px 24px; text-align:center; color:#fceabb; background:linear-gradient(145deg,#302033,#111019); border:1px solid rgba(246,205,157,.55); }
-    #returnLobbyConfirm .confirm-panel h2 { margin:0 0 12px; font-size:clamp(21px,3cqmin,30px); }
-    #returnLobbyConfirm .confirm-panel p { color:#e8d0c3; line-height:1.6; }
-    #returnLobbyConfirm .confirm-actions { display:flex; justify-content:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    #returnLobbyConfirm .confirm-panel { width:min(640px,94%); max-height:92%; overflow-y:auto; padding:clamp(18px,3vw,28px); text-align:center; color:#fceabb; background:linear-gradient(145deg,#302033,#111019); border:1px solid rgba(246,205,157,.55); }
+    #returnLobbyConfirm .confirm-panel h2 { margin:0 0 8px; font-size:clamp(21px,3cqmin,30px); }
+    #returnLobbyConfirm .confirm-panel p { color:#e8d0c3; line-height:1.5; }
+    #returnLobbyConfirm .confirm-actions { display:flex; justify-content:center; gap:12px; margin-top:18px; flex-wrap:wrap; }
+    .pause-kicker { margin-bottom:7px; color:#d7ad78; font:10px Arial,sans-serif; letter-spacing:.3em; }
+    .pause-score-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0; padding:12px 16px; background:rgba(255,255,255,.055); border:1px solid rgba(239,207,157,.22); text-align:left; }
+    .pause-score-summary span { color:#d9c7b5; font-size:13px; }
+    .pause-score-summary strong { color:#ffe39c; font:700 clamp(24px,3.5cqmin,34px)/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+    .pause-record-box { padding:14px; border:1px solid rgba(239,207,157,.2); background:rgba(0,0,0,.16); text-align:left; }
+    .pause-record-box > label { display:block; margin-bottom:8px; color:#f1dfc4; font-size:13px; font-weight:700; }
+    .pause-record-box > label small { color:#bcae9e; font-size:11px; font-weight:400; }
+    .pause-record-controls { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    #pauseSaveScoreBtn { margin:0; white-space:nowrap; }
+    .pause-score-status { min-height:18px; margin:8px 0 0 !important; color:#c9b99f !important; font-size:11px; }
+    .pause-record-history { margin-top:12px; }
+    .pause-record-history h3 { margin:0 0 7px; color:#d9bd8b; font-size:12px; }
+    #pauseRecordList { display:flex; flex-direction:column; gap:5px; max-height:112px; overflow:auto; margin:0; padding:0; list-style:none; }
+    #pauseRecordList li { display:flex; justify-content:space-between; gap:12px; padding:6px 8px; color:#d9cbbc; background:rgba(255,255,255,.045); font-size:11px; }
+    #pauseRecordList li strong { color:#ffe29a; font:700 12px Arial,sans-serif; }
 
     /* 버튼의 과한 그림자 제거: 버튼 윤곽과 색 대비로만 상태를 구분합니다. */
     button,
@@ -1232,136 +1247,10 @@
       #characterDesignScreen .design-complete-button { min-height: 36px; margin-top: 0; padding: 7px 16px; }
     }
 
-
-
-    /* 브라우저에서 열었을 때 사용자가 누른 동작으로 전체화면 진입을 요청합니다. */
-    #fullscreenLaunchGate {
-      position: fixed;
-      inset: 0;
-      z-index: 1000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      box-sizing: border-box;
-      text-align: center;
-      color: #f5e8cf;
-      background: radial-gradient(ellipse at 50% 35%, rgba(83,48,93,.98), rgba(23,16,33,.99) 62%, #08070d 100%);
-      font-family: 'Noto Serif KR', serif;
-    }
-    #fullscreenLaunchGate.hidden { display: none !important; }
-    #fullscreenLaunchGate .fullscreen-launch-card {
-      width: min(540px, 94vw);
-      padding: clamp(28px, 5vw, 48px);
-      border: 1px solid rgba(246,205,157,.55);
-      background: rgba(13,10,20,.76);
-      box-shadow: 0 18px 70px rgba(0,0,0,.48);
-    }
-    #fullscreenLaunchGate .fullscreen-kicker {
-      margin: 0 0 12px;
-      color: #d9b8d3;
-      font-size: 12px;
-      letter-spacing: .24em;
-    }
-    #fullscreenLaunchGate h1 {
-      margin: 0 0 14px;
-      color: #f4dfbe;
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 500;
-      letter-spacing: .08em;
-    }
-    #fullscreenLaunchGate p {
-      margin: 0 auto 24px;
-      max-width: 420px;
-      color: #d2c5d3;
-      font-size: clamp(13px, 2vw, 16px);
-      line-height: 1.8;
-    }
-    #fullscreenLaunchButton {
-      min-width: min(280px, 80vw);
-      min-height: 54px;
-      padding: 12px 24px;
-      border: 1px solid #e6c49a;
-      color: #211626;
-      background: linear-gradient(135deg, #f1d5ab, #c99882);
-      font: 700 16px 'Noto Serif KR', serif;
-      letter-spacing: .08em;
-      cursor: pointer;
-    }
-    #fullscreenLaunchButton:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    #fullscreenLaunchStatus {
-      min-height: 24px;
-      margin: 14px 0 0 !important;
-      color: #f0c6aa !important;
-      font-size: 12px !important;
-    }
-
-
-    /* 게임 설명: 창 전체가 길어지지 않고 본문만 스크롤됩니다. */
-    #howToPlayScreen {
-      justify-content: flex-start;
-      align-items: center;
-      gap: clamp(8px, 1.5vh, 16px);
-      padding: clamp(12px, 2.2vh, 24px);
-      overflow: hidden;
-    }
-    #howToPlayScreen > h1 {
-      flex: 0 0 auto;
-      margin: 0;
-      font-size: clamp(26px, 4.6cqmin, 44px);
-      line-height: 1.2;
-    }
-    #howToPlayScreen .manual-content {
-      flex: 1 1 auto;
-      min-height: 0;
-      max-height: none !important;
-      width: min(920px, 96%);
-      margin: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(225,180,130,.72) rgba(20,14,22,.55);
-      padding: clamp(14px, 2vh, 24px) clamp(16px, 2.4vw, 30px);
-    }
-    #howToPlayScreen .manual-content p {
-      font-size: clamp(14px, 1.7vh, 18px);
-      line-height: 1.75;
-      margin: 0 0 14px;
-    }
-    #howToPlayScreen .manual-content p:last-child { margin-bottom: 0; }
-    #howToPlayScreen #closeHowToPlayBtn {
-      flex: 0 0 auto;
-      margin: 0;
-      padding: 9px 28px;
-    }
-    .notice-error { color: #ffcfb4 !important; line-height: 1.7; }
-    .notice-error small { color: #d9b6a7; font-size: 12px; }
-    @media (max-height: 520px) {
-      #howToPlayScreen { gap: 6px; padding: 8px 12px; }
-      #howToPlayScreen > h1 { font-size: 25px; margin: 0; }
-      #howToPlayScreen .manual-content { padding: 10px 14px; }
-      #howToPlayScreen .manual-content p { font-size: 13px; margin-bottom: 9px; }
-      #howToPlayScreen #closeHowToPlayBtn { padding: 6px 20px; font-size: 13px; }
-    }
-
 </style>
 </head>
 
 <body>
-
-  <div id="fullscreenLaunchGate" role="dialog" aria-modal="true" aria-labelledby="fullscreenLaunchTitle">
-    <div class="fullscreen-launch-card">
-      <p class="fullscreen-kicker">SAMANICO · FULLSCREEN MODE</p>
-      <h1 id="fullscreenLaunchTitle">사마니코</h1>
-      <p>게임을 화면 가득 펼쳐 실행합니다.<br>아래 버튼을 눌러 전체화면으로 전환해 주세요.</p>
-      <button id="fullscreenLaunchButton" type="button">전체화면으로 시작</button>
-      <p id="fullscreenLaunchStatus" aria-live="polite">전체화면 실행을 위해 한 번의 클릭이 필요합니다.</p>
-    </div>
-  </div>
-
-
   <div id="portraitNotice" role="status" aria-live="polite">
     <svg class="rotate-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4M11 19h2"/></svg>
     <strong>화면을 가로로 돌려주세요</strong>
@@ -1524,7 +1413,7 @@
           </g>
         </svg>
       </div>
-      <button id="globalNoticeBtn" type="button" title="공지사항" aria-label="공지사항"><svg viewBox="0 0 32 32" aria-hidden="true" width="27" height="27"><path d="M4 13h6l14-7v20l-14-7H4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M10 19l3 8h5l-4-10M27 12q4 4 0 8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span id="noticeBadge">!</span></button>
+      <button id="globalNoticeBtn" onclick="openGlobalNotice(event)" title="공지사항" aria-label="공지사항"><svg viewBox="0 0 32 32" aria-hidden="true" width="27" height="27"><path d="M4 13h6l14-7v20l-14-7H4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M10 19l3 8h5l-4-10M27 12q4 4 0 8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span id="noticeBadge">!</span></button>
       <div class="lobby-content">
         <header class="lobby-heading">
           <div class="lobby-eyebrow">THE LAST DUNE · BOSS ENCOUNTER</div>
@@ -1536,7 +1425,7 @@
             <div class="lobby-section-title"><span class="title-rule"></span> ADVENTURE GUIDE <span class="title-rule"></span></div>
             <div class="controls-info" id="controlsInfo"></div>
             <div class="lobby-actions">
-              <button id="beginGameBtn" type="button" class="ui-button start-button" style="margin-bottom:0;">여정 시작</button>
+              <button id="beginGameBtn" class="ui-button start-button" style="margin-bottom:0;">여정 시작</button>
               <button id="howToPlayBtn" class="ui-button secondary" style="margin-bottom:0;">게임 설명</button>
               <button id="settingsBtn" class="ui-button secondary" style="margin-bottom:0;"><svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:middle;margin-right:5px" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1m0-13.4-2.1 2.1m-9.2 9.2-2.1 2.1" stroke-linecap="round"/></svg>설정</button>
             </div>
@@ -1668,12 +1557,28 @@
     </div>
 
     <div id="returnLobbyConfirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="returnLobbyTitle">
-      <div class="confirm-panel">
-        <h2 id="returnLobbyTitle">로비로 돌아가시겠습니까?</h2>
-        <p>현재 진행 중인 게임은 종료됩니다.</p>
+      <div class="confirm-panel pause-panel">
+        <div class="pause-kicker">PAUSED</div>
+        <h2 id="returnLobbyTitle">일시정지</h2>
+        <p id="pauseReasonText">게임이 일시정지되었습니다.</p>
+        <div class="pause-score-summary">
+          <span>일시정지 기준 현재 점수</span>
+          <strong id="pauseSnapshotScore">0</strong>
+        </div>
+        <div class="pause-record-box">
+          <label>현재 일시정지 점수 기록</label>
+          <div class="pause-record-controls">
+            <button id="pauseSaveScoreBtn" class="ui-button" type="button">현재 점수 기록 저장</button>
+          </div>
+          <p id="pauseScoreStatus" class="pause-score-status" aria-live="polite">일시정지한 순간의 점수를 이 기기에 저장합니다.</p>
+          <div class="pause-record-history">
+            <h3>저장된 점수 기록</h3>
+            <ul id="pauseRecordList"><li>저장된 기록이 없습니다.</li></ul>
+          </div>
+        </div>
         <div class="confirm-actions">
-          <button id="confirmReturnLobbyBtn" class="ui-button">로비로 돌아가기</button>
-          <button id="cancelReturnLobbyBtn" class="ui-button secondary">계속 플레이</button>
+          <button id="cancelReturnLobbyBtn" class="ui-button">계속 플레이</button>
+          <button id="confirmReturnLobbyBtn" class="ui-button secondary">로비로 돌아가기</button>
         </div>
       </div>
     </div>
@@ -1742,6 +1647,13 @@
     // ESC 확인창이 열려 있는 동안 이전 게임 상태를 보존하고 게임 루프를 완전히 정지합니다.
     let pausedGameState = null;
     let score = 0;
+    const pauseScoreSnapshotUI = document.getElementById('pauseSnapshotScore');
+    const pauseScoreStatusUI = document.getElementById('pauseScoreStatus');
+    const pauseRecordListUI = document.getElementById('pauseRecordList');
+    const pauseSaveScoreBtn = document.getElementById('pauseSaveScoreBtn');
+    const pauseScoreRecordsKey = 'samanico_pause_score_records';
+    try { localStorage.removeItem('samanico_timer_seconds'); localStorage.removeItem('samanico_timer_minutes'); } catch (_) {}
+    let pauseScoreSnapshot = 0;
     let lastTime = 0;
     let animationFrameCount = 0;
     let spawnTimer = 0;
@@ -2083,98 +1995,56 @@
         step++;
       }, 390);
     }
-    function normalizeNoticeEntries(payload) {
-      const entries = Array.isArray(payload)
-        ? payload
-        : Array.isArray(payload?.notices)
-          ? payload.notices
-          : Array.isArray(payload?.data)
-            ? payload.data
-            : [];
-      return entries.map((item) => {
-        if (typeof item === 'string' || typeof item === 'number') return String(item).trim();
-        if (item && typeof item === 'object') {
-          return String(item.notice ?? item.text ?? item.title ?? '').trim();
-        }
-        return '';
-      }).filter(Boolean);
-    }
-
-    async function requestNoticeEntries() {
-      if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes('YOUR_GOOGLE_SHEET')) {
-        throw new Error('공지사항 웹앱 주소가 설정되지 않았습니다.');
-      }
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 9000);
-      try {
-        const separator = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const response = await fetch(
-          `${GOOGLE_SHEET_CSV_URL}${separator}action=getNotice&t=${Date.now()}`,
-          { cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal }
-        );
-        if (!response.ok) throw new Error(`공지 서버 응답 오류 (${response.status})`);
-        const payload = await response.json();
-        return normalizeNoticeEntries(payload);
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    }
-
     async function openGlobalNotice(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+      if (e) e.stopPropagation();
       const listContainer = document.getElementById('globalNoticeList');
       const badge = document.getElementById('noticeBadge');
-      if (!listContainer || !globalNoticeScreen) return;
-
       globalNoticeScreen.classList.remove('hidden');
       listContainer.innerHTML = '<li>최신 사막 소식을 불러오는 중...</li>';
-
+      if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes("YOUR_GOOGLE_SHEET")) {
+        listContainer.innerHTML = '<li style="color:#ffe600;">[설정 필요] 공지사항 URL 주소를 등록해주세요.</li>';
+        return;
+      }
       try {
-        const notices = await requestNoticeEntries();
+        const response = await fetch(`${GOOGLE_SHEET_CSV_URL}?action=getNotice&t=${Date.now()}`);
+        const data = await response.json();
         listContainer.innerHTML = '';
-        if (notices.length > 0) {
-          localStorage.setItem('lastViewedNotice', notices[0]);
-          if (badge) badge.style.display = 'none';
-          notices.forEach((noticeText) => {
+        if (Array.isArray(data) && data.length > 0) {
+          localStorage.setItem('lastViewedNotice', data[0]);
+          badge.style.display = 'none';
+          data.forEach(text => {
             const li = document.createElement('li');
-            li.textContent = noticeText;
+            li.textContent = text;
             listContainer.appendChild(li);
           });
         } else {
-          if (badge) badge.style.display = 'none';
           listContainer.innerHTML = '<li>등록된 공지사항이 없습니다.</li>';
         }
       } catch (error) {
         console.error('공지 로드 실패:', error);
-        listContainer.innerHTML = `<li class="notice-error">소식을 불러오지 못했습니다. 인터넷 연결과 공지 웹앱 배포 상태를 확인해주세요.<br><small>${String(error?.message || '알 수 없는 오류')}</small></li>`;
+        listContainer.innerHTML = '<li style="color:#ff0055;">소식을 불러오지 못했습니다. 앱스 스크립트 웹앱 주소를 확인해주세요.</li>';
       }
     }
-
     async function checkNewNotices() {
       const badge = document.getElementById('noticeBadge');
-      if (!badge) return;
       try {
-        const notices = await requestNoticeEntries();
-        if (notices.length > 0) {
+        const response = await fetch(`${GOOGLE_SHEET_CSV_URL}?action=getNotice&t=${Date.now()}`);
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
           const lastSeen = localStorage.getItem('lastViewedNotice');
-          badge.style.display = lastSeen !== notices[0] ? 'flex' : 'none';
-        } else {
-          badge.style.display = 'none';
+          if (lastSeen !== data[0]) {
+            badge.style.display = 'flex';
+          } else {
+            badge.style.display = 'none';
+          }
         }
       } catch (err) {
-        // 공지 서버가 일시적으로 응답하지 않아도 로비와 게임 시작은 계속 사용할 수 있습니다.
-        console.warn('공지 확인 실패:', err);
+        console.error("공지 확인 실패:", err);
       }
     }
 
     function closeGlobalNotice(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+      if (e) e.stopPropagation();
       globalNoticeScreen.classList.add('hidden');
     }
 
@@ -2418,15 +2288,13 @@
       }
     }
     gameContainer.addEventListener('mousedown', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest('button, input, select, textarea, a, label')) return;
+      if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'button' || e.target.tagName.toLowerCase() === 'select') return;
       if (!characterDesignScreen.classList.contains('hidden')) return;
       if (!howToPlayScreen.classList.contains('hidden') || !settingsScreen.classList.contains('hidden') || !globalNoticeScreen.classList.contains('hidden')) return;
-      if (!document.getElementById('returnLobbyConfirm')?.classList.contains('hidden')) return;
-
-      // 마우스 누름은 플레이 중 조작만 담당합니다. 로비/게임오버 화면은 여정 시작 버튼으로만 시작합니다.
-      if (gameState === 'BOSS_BATTLE') playerShoot();
-      else if (gameState === 'PLAYING') playerJump();
+      if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
+        if (gameState === 'BOSS_BATTLE') playerShoot();
+        else playerJump();
+      }
     });
     let touchStartX = 0;
     let touchStartY = 0;
@@ -2437,16 +2305,9 @@
     let swipeUpDist = 0;
     let swipeDownDist = 0;
     gameContainer.addEventListener('touchstart', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest('button, input, select, textarea, a, label')) return;
       if (!characterDesignScreen.classList.contains('hidden')) { isTouching = false; touchXDelta = 0; return; }
-      if (!howToPlayScreen.classList.contains('hidden') || !settingsScreen.classList.contains('hidden') || !globalNoticeScreen.classList.contains('hidden')) return;
-      if (gameState !== 'PLAYING' && gameState !== 'BOSS_BATTLE') {
-        isTouching = false;
-        touchXDelta = 0;
-        return;
-      }
-      e.preventDefault();
+      if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'button' || e.target.tagName.toLowerCase() === 'select') return;
+      if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') e.preventDefault();
       isTouching = true;
       const touch = e.changedTouches[0];
       touchStartX = touch.clientX;
@@ -2503,9 +2364,8 @@
       passive: false
     });
     gameContainer.addEventListener('touchend', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest('button, input, select, textarea, a, label')) return;
       if (!characterDesignScreen.classList.contains('hidden')) { isTouching = false; touchXDelta = 0; return; }
+      if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'button' || e.target.tagName.toLowerCase() === 'select') return;
       if (e.touches.length === 0) {
         isTouching = false;
         touchXDelta = 0;
@@ -2523,15 +2383,18 @@
       const diffY = touch.clientY - touchStartY;
       const tapThreshold = 15;
       if (Math.abs(diffX) < tapThreshold && Math.abs(diffY) < tapThreshold) {
-        // 터치 탭은 플레이 중 점프/공격만 수행합니다. 로비를 탭해도 게임이 시작되지 않습니다.
-        if (gameState === 'BOSS_BATTLE') playerShoot();
-        else if (gameState === 'PLAYING') playerJump();
+        if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
+          if (gameState === 'BOSS_BATTLE') playerShoot();
+          else playerJump();
+        }
       }
     }, {
       passive: false
     });
     document.addEventListener('keydown', (e) => {
       if (rebindingAction) {
+        // Ctrl/Alt/Meta 조합은 브라우저와 운영체제에 그대로 전달합니다.
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         e.preventDefault();
         const pressedKey = e.code;
         if (pressedKey === 'Escape' || pressedKey === 'Tab' || pressedKey.startsWith('F')) {
@@ -2553,10 +2416,11 @@
         updateControlInfoUI();
         return;
       }
+      // 브라우저/OS 단축키 조합은 절대로 가로채지 않습니다.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const gameIsActive = gameState === 'PLAYING' || gameState === 'BOSS_BATTLE';
       const isConfiguredGameKey = Object.values(keyBindings).includes(e.code);
-      if (gameIsActive && (isConfiguredGameKey || ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code) ||
-          e.ctrlKey || e.metaKey || e.key === 'F5' || e.key === 'F6' || e.key === 'F11')) {
+      if (gameIsActive && (isConfiguredGameKey || ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))) {
         e.preventDefault();
       }
       if (!document.getElementById('returnLobbyConfirm').classList.contains('hidden')) {
@@ -2585,15 +2449,8 @@
       }
       if (e.code === 'Escape' || e.key === 'Escape') {
         e.preventDefault();
-        if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE') {
-          // 확인창이 표시되는 즉시 게임 업데이트를 멈춥니다. 계속 플레이를 누르면 같은 상태로 재개합니다.
-          pausedGameState = gameState;
-          cancelAnimationFrame(animationId);
-          animationId = null;
-          keyStates.moveLeft = false;
-          keyStates.moveRight = false;
-          document.getElementById('returnLobbyConfirm').classList.remove('hidden');
-          document.getElementById('cancelReturnLobbyBtn').focus();
+        if (gameState === 'PLAYING' || gameState === 'BOSS_BATTLE' || gameState === 'ITEM_SELECT') {
+          pauseGame();
           return;
         }
       }
@@ -3801,6 +3658,82 @@
       progressMarker.style.left = `${progressPercent}%`;
     }
 
+    function readPauseScoreRecords() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(pauseScoreRecordsKey) || '[]');
+        return Array.isArray(parsed) ? parsed.filter(item => item && Number.isFinite(Number(item.score))) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function renderPauseScoreRecords() {
+      if (!pauseRecordListUI) return;
+      pauseRecordListUI.replaceChildren();
+      const records = readPauseScoreRecords();
+      if (!records.length) {
+        const empty = document.createElement('li');
+        empty.textContent = '저장된 기록이 없습니다.';
+        pauseRecordListUI.appendChild(empty);
+        return;
+      }
+      records.slice(0, 8).forEach(record => {
+        const item = document.createElement('li');
+        const date = document.createElement('span');
+        const points = document.createElement('strong');
+        const parsedDate = new Date(record.recordedAt || Date.now());
+        date.textContent = Number.isNaN(parsedDate.getTime()) ? '기록' : parsedDate.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        points.textContent = `${Number(record.score).toLocaleString('ko-KR')}점`;
+        item.append(date, points);
+        pauseRecordListUI.appendChild(item);
+      });
+    }
+
+    function pauseGame() {
+      if (!['PLAYING', 'BOSS_BATTLE', 'ITEM_SELECT'].includes(gameState)) return;
+      pausedGameState = gameState;
+      pauseScoreSnapshot = Math.max(0, Math.floor(Number(score) || 0));
+      keyStates.moveLeft = false;
+      keyStates.moveRight = false;
+      isTouching = false;
+      touchXDelta = 0;
+      cancelAnimationFrame(animationId);
+      animationId = null;
+
+      if (pauseScoreSnapshotUI) pauseScoreSnapshotUI.textContent = pauseScoreSnapshot.toLocaleString('ko-KR');
+      if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = '일시정지한 순간의 점수를 이 기기에 저장할 수 있습니다.';
+      if (pauseSaveScoreBtn) {
+        pauseSaveScoreBtn.disabled = false;
+        pauseSaveScoreBtn.textContent = '현재 점수 기록 저장';
+      }
+
+      const reasonText = document.getElementById('pauseReasonText');
+      if (reasonText) reasonText.textContent = '게임이 일시정지되었습니다. 현재 점수를 기록하거나 계속 플레이할 수 있습니다.';
+      const continueButton = document.getElementById('cancelReturnLobbyBtn');
+      if (continueButton) continueButton.textContent = '계속 플레이';
+      renderPauseScoreRecords();
+      document.getElementById('returnLobbyConfirm').classList.remove('hidden');
+      continueButton?.focus();
+    }
+
+    if (pauseSaveScoreBtn) pauseSaveScoreBtn.addEventListener('click', () => {
+      const pauseDialog = document.getElementById('returnLobbyConfirm');
+      if (!pauseDialog || pauseDialog.classList.contains('hidden')) return;
+      const value = pauseScoreSnapshot;
+      const records = readPauseScoreRecords();
+      records.unshift({ score: value, snapshotScore: value, recordedAt: new Date().toISOString(), reason: 'manual' });
+      try {
+        localStorage.setItem(pauseScoreRecordsKey, JSON.stringify(records.slice(0, 30)));
+        if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = `${value.toLocaleString('ko-KR')}점을 일시정지 기록으로 저장했습니다.`;
+        pauseSaveScoreBtn.disabled = true;
+        pauseSaveScoreBtn.textContent = '기록 저장 완료';
+        renderPauseScoreRecords();
+      } catch (error) {
+        console.error('일시정지 점수 기록 저장 실패:', error);
+        if (pauseScoreStatusUI) pauseScoreStatusUI.textContent = '저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.';
+      }
+    });
+
     function loop(timestamp) {
       if (gameState !== 'GAMEOVER' && gameState !== 'START') {
         animationId = requestAnimationFrame(loop);
@@ -3932,8 +3865,8 @@
     document.getElementById('cancelReturnLobbyBtn').addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
       returnLobbyConfirm.classList.add('hidden');
-      // 멈춰 둔 게임 상태를 복구하고 새 기준 시각으로 루프를 재개해 일시정지 중 시간은 계산하지 않습니다.
-      if (pausedGameState && (pausedGameState === 'PLAYING' || pausedGameState === 'BOSS_BATTLE')) {
+      // 일시정지 직전의 게임 상태를 그대로 복원합니다.
+      if (pausedGameState && ['PLAYING', 'BOSS_BATTLE', 'ITEM_SELECT'].includes(pausedGameState)) {
         gameState = pausedGameState;
         pausedGameState = null;
         lastTime = performance.now();
@@ -3942,15 +3875,7 @@
         pausedGameState = null;
       }
     });
-    const beginGameBtn = document.getElementById('beginGameBtn');
-    if (beginGameBtn) beginGameBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (gameState === 'START') startGame();
-    });
-
-    const globalNoticeBtn = document.getElementById('globalNoticeBtn');
-    if (globalNoticeBtn) globalNoticeBtn.addEventListener('click', openGlobalNotice);
+    document.getElementById('beginGameBtn').addEventListener('click',e=>{e.stopPropagation();startGame();});
     refreshAppearance();
     const openCharacterDesignBtn=document.getElementById('openCharacterDesignBtn');
     const completeCharacterDesignBtn=document.getElementById('completeCharacterDesignBtn');
@@ -4074,6 +3999,7 @@
 
     function endGame() {
       gameState = 'GAMEOVER';
+      document.getElementById('returnLobbyConfirm')?.classList.add('hidden');
       playSound('gameover');
       finalScoreText.innerText = `최종 점수 : ${score}점`;
       playerNameInput.value = '';
@@ -4258,7 +4184,6 @@
       recordSection.style.display = 'none';
       resetToStartScreen();
     });
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
     updateRebindButtonsUI();
     updateControlInfoUI();
     resizeGame();
@@ -4285,166 +4210,30 @@
 <script>
 (() => {
   'use strict';
-  const launchGate = document.getElementById('fullscreenLaunchGate');
-  const launchButton = document.getElementById('fullscreenLaunchButton');
-  const launchStatus = document.getElementById('fullscreenLaunchStatus');
-  const root = document.documentElement;
-  let fullscreenWasRequested = false;
-  let keyboardLockActive = false;
-  let keyboardLockAttempted = false;
-
-  const isInstalledFullscreen = () => {
+  // 일반 브라우저에서는 페이지 로드 직후 전체화면 전환이 차단되므로,
+  // 실제 사용자 버튼 클릭에서만 전체화면을 요청합니다.
+  // 설치형 PWA가 이미 fullscreen 모드라면 추가 요청을 하지 않습니다.
+  function requestGameFullscreenFromUserGesture() {
+    const installedFullscreen = window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches;
+    if (installedFullscreen || document.fullscreenElement) return;
+    const root = document.documentElement;
+    if (typeof root.requestFullscreen !== 'function') return;
     try {
-      return window.matchMedia('(display-mode: fullscreen)').matches;
-    } catch (_) {
-      return false;
-    }
-  };
-
-  function activateKeyboardLock() {
-    if (keyboardLockActive || keyboardLockAttempted) return Promise.resolve(keyboardLockActive);
-    if (!navigator.keyboard || typeof navigator.keyboard.lock !== 'function') return Promise.resolve(false);
-    keyboardLockAttempted = true;
-    return navigator.keyboard.lock().then(() => {
-      keyboardLockActive = true;
-      return true;
-    }).catch(error => {
-      keyboardLockAttempted = false;
-      console.info('[Samanico] 브라우저 키보드 잠금이 허용되지 않았습니다:', error);
-      return false;
-    });
-  }
-
-  async function enterFullscreenFromUserGesture() {
-    fullscreenWasRequested = true;
-    try {
-      // 전체화면 요청과 같은 사용자 클릭에서 브라우저 단축키 캡처를 먼저 요청합니다.
-      const keyboardLockPromise = activateKeyboardLock();
-      if (!document.fullscreenElement && root.requestFullscreen) {
-        try {
-          await root.requestFullscreen({ navigationUI: 'hide', keyboardLock: 'browser' });
-        } catch (optionError) {
-          // keyboardLock 옵션 미지원 브라우저는 일반 전체화면으로 대체합니다.
-          if (!document.fullscreenElement) await root.requestFullscreen({ navigationUI: 'hide' });
-        }
+      const result = root.requestFullscreen({ navigationUI: 'hide' });
+      if (result && typeof result.catch === 'function') {
+        result.catch(error => console.info('[Samanico] 전체화면 전환이 허용되지 않았습니다:', error));
       }
-      await keyboardLockPromise;
-      if (screen.orientation && typeof screen.orientation.lock === 'function') {
-        try { await screen.orientation.lock('landscape'); } catch (_) { /* 기기/브라우저가 방향 잠금을 지원하지 않을 수 있습니다. */ }
-      }
-      if (document.fullscreenElement || isInstalledFullscreen()) {
-        launchGate.classList.add('hidden');
-        return true;
-      }
-      launchStatus.textContent = '브라우저가 전체화면 전환을 허용하지 않았습니다. 설치된 사마니코 앱으로 실행하거나 다시 눌러 주세요.';
-      return false;
     } catch (error) {
-      console.warn('[Samanico] 전체화면 진입이 제한되었습니다:', error);
-      launchStatus.textContent = '전체화면 전환이 차단되었습니다. 이 페이지를 직접 연 뒤 버튼을 다시 눌러 주세요.';
-      return false;
+      console.info('[Samanico] 전체화면 전환이 허용되지 않았습니다:', error);
     }
   }
 
-  // PWA가 manifest의 fullscreen 표시 모드로 이미 실행된 경우 시작 안내를 생략합니다.
-  if (isInstalledFullscreen() || document.fullscreenElement) {
-    launchGate.classList.add('hidden');
-  } else {
-    launchGate.classList.remove('hidden');
-  }
-
-  launchButton.addEventListener('click', () => {
-    enterFullscreenFromUserGesture();
-  });
-
-  // 설치형 PWA가 manifest의 fullscreen 모드로 바로 열린 경우, 첫 사용자 조작에서 키보드 잠금을 요청합니다.
-  document.addEventListener('pointerdown', () => {
-    if (isInstalledFullscreen() && !document.fullscreenElement && root.requestFullscreen) {
-      // manifest fullscreen으로 실행된 PWA도 JS 전체화면 계층을 요청해 Keyboard Lock을 사용할 수 있게 합니다.
-      activateKeyboardLock();
-      root.requestFullscreen({ navigationUI: 'hide', keyboardLock: 'browser' }).catch(() => {});
-    } else if (document.fullscreenElement) {
-      activateKeyboardLock();
-    }
-  }, { once: true, capture: true });
-
-  document.addEventListener('fullscreenchange', () => {
-    if (document.fullscreenElement) {
-      launchGate.classList.add('hidden');
-      activateKeyboardLock();
-    } else {
-      if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
-        try { navigator.keyboard.unlock(); } catch (_) {}
-      }
-      keyboardLockActive = false;
-      keyboardLockAttempted = false;
-    }
-    if (!document.fullscreenElement && fullscreenWasRequested && !isInstalledFullscreen()) {
-      // 브라우저는 ESC로 전체화면을 끝내는 동작을 강제로 처리할 수 있습니다.
-      // 게임의 ESC 일시정지/확인창 동작은 그대로 두며, 재개 버튼에서 다시 요청합니다.
-      const status = document.getElementById('fullscreenLaunchStatus');
-      if (status) status.textContent = '전체화면이 종료되었습니다. 게임의 계속 플레이 버튼을 누르면 다시 전체화면을 요청합니다.';
-    }
-  });
-
-  // ESC로 전체화면을 벗어난 뒤 '계속 플레이'를 누르면 같은 클릭 동작에서 재진입을 요청합니다.
+  // 전체화면은 게임 시작 버튼과 일시정지 해제 버튼에서만 요청합니다.
+  // Keyboard Lock이나 단축키 차단은 사용하지 않습니다.
+  const beginButton = document.getElementById('beginGameBtn');
+  if (beginButton) beginButton.addEventListener('click', requestGameFullscreenFromUserGesture, { capture: true });
   const resumeButton = document.getElementById('cancelReturnLobbyBtn');
-  if (resumeButton) {
-    resumeButton.addEventListener('click', () => {
-      if (!document.fullscreenElement && !isInstalledFullscreen() && root.requestFullscreen) {
-        const keyboardLockPromise = activateKeyboardLock();
-        root.requestFullscreen({ navigationUI: 'hide', keyboardLock: 'browser' }).catch(() => root.requestFullscreen({ navigationUI: 'hide' })).then(() => {
-          if (screen.orientation && typeof screen.orientation.lock === 'function') {
-            screen.orientation.lock('landscape').catch(() => {});
-          }
-          keyboardLockPromise;
-        }).catch(error => console.warn('[Samanico] 전체화면 재진입 제한:', error));
-      }
-    });
-  }
-
-  // 가능한 일반 브라우저 단축키는 페이지 단계에서 차단합니다.
-  // 브라우저/운영체제가 직접 처리하는 키(예: Ctrl+W, Alt+F4, F11, Ctrl+Tab)는 웹페이지가 완전히 차단할 수 없습니다.
-  const editableTarget = (target) => {
-    if (!target) return false;
-    const tag = (target.tagName || '').toLowerCase();
-    return target.isContentEditable || ['input', 'textarea', 'select'].includes(tag);
-  };
-
-  window.addEventListener('keydown', (event) => {
-    if (editableTarget(event.target)) return;
-    const key = String(event.key || '').toLowerCase();
-    const code = event.code || '';
-    const ctrlOrMeta = event.ctrlKey || event.metaKey;
-    const ctrlCombos = new Set([
-      'r','s','p','u','o','n','t','w','l','d','f','h','j','i','c','a',
-      '+','=','-','_','0','tab','backspace'
-    ]);
-    const ctrlShiftCombos = new Set(['i','j','c','n','t','b','delete']);
-    const blockedCtrl = ctrlOrMeta && (ctrlCombos.has(key) || (event.shiftKey && ctrlShiftCombos.has(key)));
-    const blockedAltNavigation = event.altKey && ['arrowleft','arrowright','home','backspace'].includes(key);
-    const blockedFunctionKey = /^F(?:[1-9]|1[0-2])$/.test(event.key);
-    const blockedBrowserKey = blockedFunctionKey || blockedCtrl || blockedAltNavigation;
-    if (blockedBrowserKey && event.cancelable) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-    }
-  }, true);
-
-  // Ctrl+마우스 휠 브라우저 확대/축소 차단 시도
-  window.addEventListener('wheel', (event) => {
-    if (event.ctrlKey && event.cancelable) event.preventDefault();
-  }, { capture: true, passive: false });
-
-  // 플레이 중 탭/창을 닫거나 이동하려는 경우 브라우저의 이탈 확인창을 요청합니다.
-  window.addEventListener('beforeunload', (event) => {
-    let state = null;
-    try { state = typeof gameState !== 'undefined' ? gameState : null; } catch (_) {}
-    if (state === 'PLAYING' || state === 'BOSS_BATTLE') {
-      event.preventDefault();
-      event.returnValue = '';
-    }
-  });
+  if (resumeButton) resumeButton.addEventListener('click', requestGameFullscreenFromUserGesture, { capture: true });
 })();
 </script>
 
