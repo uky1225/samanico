@@ -1,14 +1,15 @@
 {
+  "id": "./",
   "name": "사마니코",
   "short_name": "Samanico",
-  "description": "화면 전체로 즐기는 사마니코 게임",
+  "description": "사막에서 장애물을 피하고 보스를 쓰러뜨리며 점수를 기록하는 사마니코 게임",
   "start_url": "./index.html",
   "scope": "./",
   "display_override": [
     "fullscreen",
     "standalone"
   ],
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#0b0c10",
   "theme_color": "#0b0c10",
