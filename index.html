@@ -872,6 +872,28 @@
     #startScreen .lobby-boss-scene:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,10,20,.82),rgba(16,11,22,.62) 48%,rgba(14,10,20,.48)),linear-gradient(0deg,rgba(10,8,16,.66),transparent 58%); }
     #startScreen .lobby-boss-scene svg { width:100%; height:100%; display:block; }
 
+    /* 로비 장식 배경은 상호작용 대상이 아니므로 브라우저의 파란 탭/선택 하이라이트를 표시하지 않습니다. */
+    #startScreen,
+    #startScreen * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    #startScreen {
+      cursor: default;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      outline: none;
+    }
+    #startScreen .lobby-boss-scene,
+    #startScreen .lobby-boss-scene * {
+      pointer-events: none;
+    }
+    #startScreen::selection,
+    #startScreen *::selection {
+      color: inherit;
+      background: transparent;
+    }
+
     #startScreen .scene-sun-glow { transform-origin: 940px 285px; animation: sceneSunBreath 7s ease-in-out infinite alternate; }
     #startScreen .scene-dust { animation: sceneDustDrift 18s ease-in-out infinite alternate; }
     #startScreen .scene-wind-lines { animation: sceneWindShift 13s ease-in-out infinite alternate; }
@@ -1736,9 +1758,28 @@
       crouch: 'ArrowDown',
       attack: 'Space'
     };
-    let keyBindings = JSON.parse(localStorage.getItem('desert_odyssey_keys')) || {
-      ...DEFAULT_BINDINGS
-    };
+    // 운영체제/브라우저 예약 키는 저장된 이전 설정에 남아 있어도 게임 키로 사용하지 않습니다.
+    const RESERVED_GAME_BINDINGS = new Set([
+      'ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight',
+      'MetaLeft','MetaRight','OSLeft','OSRight','Tab','Escape','Backspace',
+      'PrintScreen','BrowserBack','BrowserForward','BrowserRefresh','BrowserHome',
+      'BrowserSearch','ContextMenu'
+    ]);
+    function isReservedGameBinding(code) {
+      return RESERVED_GAME_BINDINGS.has(code) || /^F(?:[1-9]|1[0-2])$/.test(code || '');
+    }
+    let savedKeyBindings = {};
+    try {
+      savedKeyBindings = JSON.parse(localStorage.getItem('desert_odyssey_keys') || '{}') || {};
+    } catch (error) {
+      savedKeyBindings = {};
+    }
+    let keyBindings = { ...DEFAULT_BINDINGS, ...savedKeyBindings };
+    Object.keys(DEFAULT_BINDINGS).forEach(action => {
+      if (typeof keyBindings[action] !== 'string' || isReservedGameBinding(keyBindings[action])) {
+        keyBindings[action] = DEFAULT_BINDINGS[action];
+      }
+    });
     let rebindingAction = null;
     const keyStates = {
       moveLeft: false,
@@ -2392,16 +2433,26 @@
       passive: false
     });
     document.addEventListener('keydown', (e) => {
+      // 운영체제/브라우저 조작 키와 조합키는 게임이 먼저 처리하지 않습니다.
+      // 특히 F11, Alt+Tab, Win 조합, Ctrl 조합, Shift 조합은 기본 동작을 보존합니다.
+      const isSystemModifier = e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
+      const isModifierKey = ['ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight','MetaLeft','MetaRight','OSLeft','OSRight'].includes(e.code)
+        || ['Control','Alt','Shift','Meta','OS'].includes(e.key);
+      const isFunctionKey = /^F(?:[1-9]|1[0-2])$/.test(e.code);
+
       if (rebindingAction) {
-        // Ctrl/Alt/Meta 조합은 브라우저와 운영체제에 그대로 전달합니다.
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        e.preventDefault();
-        const pressedKey = e.code;
-        if (pressedKey === 'Escape' || pressedKey === 'Tab' || pressedKey.startsWith('F')) {
+        // ESC는 키 설정 대기만 취소하며, 브라우저 기본 동작은 막지 않습니다.
+        if (e.code === 'Escape' || e.key === 'Escape') {
           rebindingAction = null;
           updateRebindButtonsUI();
           return;
         }
+        // 시스템 단축키, 수정키, 기능키, Tab은 키 설정 대상으로 받지 않습니다.
+        // 이 경우 preventDefault()를 호출하지 않아 컴퓨터 단축키가 정상 작동합니다.
+        if (isSystemModifier || isModifierKey || isFunctionKey || isReservedGameBinding(e.code)) return;
+
+        e.preventDefault();
+        const pressedKey = e.code;
         const previousKey = keyBindings[rebindingAction];
         // 이미 다른 동작에 배정된 키라면 두 동작의 키를 서로 맞바꿔서 한 키가 두 동작에 겹치지 않게 함
         Object.keys(keyBindings).forEach(action => {
@@ -2416,8 +2467,9 @@
         updateControlInfoUI();
         return;
       }
-      // 브라우저/OS 단축키 조합은 절대로 가로채지 않습니다.
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // Ctrl/Alt/Shift/Windows 키가 포함된 모든 조합은 OS와 브라우저에 그대로 전달합니다.
+      if (isSystemModifier || isModifierKey) return;
       const gameIsActive = gameState === 'PLAYING' || gameState === 'BOSS_BATTLE';
       const isConfiguredGameKey = Object.values(keyBindings).includes(e.code);
       if (gameIsActive && (isConfiguredGameKey || ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))) {
@@ -2483,8 +2535,10 @@
       }
     });
     document.addEventListener('keyup', (e) => {
+      const hasSystemModifier = e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
       if (e.code === keyBindings.crouch) {
-        e.preventDefault();
+        // 키 조합 중에는 기본 입력을 취소하지 않고 게임의 웅크리기 상태만 정리합니다.
+        if (!hasSystemModifier) e.preventDefault();
         if (player.isCrouching) {
           player.isCrouching = false;
           player.height = player.normalHeight;
@@ -2493,6 +2547,17 @@
       }
       if (e.code === keyBindings.moveLeft) keyStates.moveLeft = false;
       if (e.code === keyBindings.moveRight) keyStates.moveRight = false;
+    });
+
+    // Alt+Tab 등으로 창을 전환해 keyup 이벤트가 누락되어도 이동 입력이 계속 눌리지 않게 정리합니다.
+    window.addEventListener('blur', () => {
+      keyStates.moveLeft = false;
+      keyStates.moveRight = false;
+      if (player.isCrouching) {
+        player.isCrouching = false;
+        player.height = player.normalHeight;
+        player.y -= (player.normalHeight - player.crouchHeight);
+      }
     });
 
     function checkCollision(rect1, rect2) {
@@ -4207,35 +4272,7 @@
     }, 5000);
   </script>
 
-<script>
-(() => {
-  'use strict';
-  // 일반 브라우저에서는 페이지 로드 직후 전체화면 전환이 차단되므로,
-  // 실제 사용자 버튼 클릭에서만 전체화면을 요청합니다.
-  // 설치형 PWA가 이미 fullscreen 모드라면 추가 요청을 하지 않습니다.
-  function requestGameFullscreenFromUserGesture() {
-    const installedFullscreen = window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches;
-    if (installedFullscreen || document.fullscreenElement) return;
-    const root = document.documentElement;
-    if (typeof root.requestFullscreen !== 'function') return;
-    try {
-      const result = root.requestFullscreen({ navigationUI: 'hide' });
-      if (result && typeof result.catch === 'function') {
-        result.catch(error => console.info('[Samanico] 전체화면 전환이 허용되지 않았습니다:', error));
-      }
-    } catch (error) {
-      console.info('[Samanico] 전체화면 전환이 허용되지 않았습니다:', error);
-    }
-  }
-
-  // 전체화면은 게임 시작 버튼과 일시정지 해제 버튼에서만 요청합니다.
-  // Keyboard Lock이나 단축키 차단은 사용하지 않습니다.
-  const beginButton = document.getElementById('beginGameBtn');
-  if (beginButton) beginButton.addEventListener('click', requestGameFullscreenFromUserGesture, { capture: true });
-  const resumeButton = document.getElementById('cancelReturnLobbyBtn');
-  if (resumeButton) resumeButton.addEventListener('click', requestGameFullscreenFromUserGesture, { capture: true });
-})();
-</script>
+<!-- 전체 화면 실행은 함께 제공되는 Windows 실행 파일이 브라우저 시작 옵션으로 처리합니다. -->
 
 </body>
 
