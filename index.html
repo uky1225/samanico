@@ -964,6 +964,165 @@
     @media(max-width:700px) { #startScreen.redesigned-lobby{padding:14px} #startScreen .lobby-main-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:9px} #startScreen .lobby-heading{margin-bottom:12px} #startScreen .lobby-heading p{max-width:90%;margin:7px auto 0} #startScreen .lobby-rank-column .leaderboard-box{min-height:220px;padding:10px} #startScreen .leaderboard-table-container{height:165px;min-height:165px;max-height:165px} #startScreen .lobby-actions{grid-template-columns:1fr} #startScreen .lobby-actions .ui-button{padding:8px 4px;font-size:11px} #startScreen .lobby-footer{font-size:8px} }
     @media(max-height:520px) and (orientation:landscape) { #startScreen .lobby-heading{margin-bottom:7px} #startScreen .lobby-heading h1{font-size:30px} #startScreen .lobby-heading p{margin-top:4px} #startScreen .lobby-rank-column .leaderboard-box{min-height:185px} #startScreen .leaderboard-table-container{height:135px;min-height:135px;max-height:135px} #startScreen .lobby-prompt{margin-top:7px} }
 
+    /* 로비 좌측 상단의 남은 플레이 횟수 */
+    #startScreen #remainingAttemptsDisplay {
+      position: absolute;
+      top: clamp(17px, 3.2vh, 30px);
+      left: clamp(17px, 3vw, 36px);
+      z-index: 4;
+      min-width: 112px;
+      padding: 9px 13px;
+      box-sizing: border-box;
+      border: 1px solid rgba(255,218,175,.42);
+      border-radius: 3px;
+      background: rgba(18,13,22,.72);
+      color: #f1dfc6;
+      font: 12px 'Noto Serif KR',serif;
+      letter-spacing: .04em;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(0,0,0,.22);
+      pointer-events: none;
+    }
+    #startScreen #remainingAttemptsDisplay strong {
+      color: #f4c58b;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    #startScreen #remainingAttemptsDisplay.is-empty {
+      border-color: rgba(230,132,112,.58);
+      color: #f2c1b6;
+    }
+    #startScreen #remainingAttemptsDisplay.is-empty strong {
+      color: #ff9d8b;
+    }
+    #startScreen .lobby-prompt.is-empty {
+      color: #ffb4a2;
+    }
+
+    /* 오디오 설정 하단의 추가 입력 영역 */
+    #settingsScreen .attempt-settings-panel {
+      margin-top: 14px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    #settingsScreen .attempt-settings-title {
+      margin: 0 0 5px;
+      color: #f0c58f;
+      font-size: clamp(15px, 2.1cqmin, 19px);
+      font-weight: 700;
+      text-align: center;
+      width: 100%;
+    }
+    #settingsScreen .attempt-admin-access {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: max-content;
+      margin-left: auto;
+    }
+    #settingsScreen .attempt-settings-description {
+      margin: 0 0 12px;
+      color: #c5b7a7;
+      font-size: clamp(12px, 1.8cqmin, 14px);
+      line-height: 1.5;
+    }
+    #settingsScreen .attempt-admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    #settingsScreen .attempt-admin-row > label {
+      flex: 0 0 auto;
+      margin: 0;
+      color: #fceabb;
+      font-size: clamp(13px, 1.9cqmin, 16px);
+    }
+    #settingsScreen .attempt-admin-entry {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      min-width: 0;
+    }
+    #settingsScreen .attempt-admin-entry input {
+      width: clamp(112px, 17cqmin, 170px);
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 8px 9px;
+      border: 1px solid rgba(235,198,151,.42);
+      border-radius: 3px;
+      outline: none;
+      background: rgba(5,7,10,.88);
+      color: #fff0d8;
+      font: 14px 'Noto Serif KR',serif;
+      text-align: center;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #settingsScreen .attempt-admin-entry input:focus {
+      border-color: #e6b77d;
+      box-shadow: 0 0 0 2px rgba(230,183,125,.14);
+    }
+    #settingsScreen .attempt-admin-unit {
+      color: #d8c4a8;
+      font-size: 13px;
+    }
+    #settingsScreen .attempt-admin-button {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid rgba(240,202,161,.38);
+      border-radius: 3px;
+      background: rgba(173,112,76,.28);
+      color: #ffe4c1;
+      font: 12px 'Noto Serif KR',serif;
+      cursor: pointer;
+    }
+    #settingsScreen .attempt-admin-button:hover {
+      background: rgba(204,137,91,.42);
+    }
+    #settingsScreen .attempt-admin-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 9px;
+    }
+    #settingsScreen .attempt-admin-message {
+      min-height: 1.4em;
+      margin: 9px 0 0;
+      color: #c9b99f;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    @media(max-width:620px) {
+      #settingsScreen .attempt-admin-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+      #settingsScreen .attempt-admin-access {
+        width: 100%;
+        align-items: flex-start;
+      }
+      #settingsScreen .attempt-admin-access .attempt-settings-title {
+        text-align: left;
+      }
+      #settingsScreen .attempt-admin-access > .attempt-admin-entry {
+        width: auto;
+        justify-content: flex-start;
+      }
+      #settingsScreen .attempt-admin-row > .attempt-admin-entry {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      #settingsScreen .attempt-admin-entry input {
+        width: min(52vw, 170px);
+      }
+    }
+
     .text-icon { width:17px; height:17px; display:inline-block; vertical-align:-4px; margin-right:5px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .rank-crown-icon { width:23px; height:23px; display:block; margin:0 auto 6px; fill:none; stroke:#f0c878; stroke-width:2; stroke-linejoin:round; }
     .rank-medal { width:21px; height:25px; display:inline-block; vertical-align:middle; fill:#dca75c; stroke:#8e593e; stroke-width:.8; }
@@ -1538,6 +1697,9 @@
           </g>
         </svg>
       </div>
+      <div id="remainingAttemptsDisplay" aria-live="polite" aria-label="남은 게임 횟수">
+        남은 횟수 <strong id="remainingAttemptsValue">0</strong>회
+      </div>
       <button id="globalNoticeBtn" onclick="openGlobalNotice(event)" title="공지사항" aria-label="공지사항"><svg viewBox="0 0 32 32" aria-hidden="true" width="27" height="27"><path d="M4 13h6l14-7v20l-14-7H4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M10 19l3 8h5l-4-10M27 12q4 4 0 8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span id="noticeBadge">!</span></button>
       <div class="lobby-content">
         <header class="lobby-heading">
@@ -1554,7 +1716,7 @@
               <button id="howToPlayBtn" class="ui-button secondary" style="margin-bottom:0;">게임 설명</button>
               <button id="settingsBtn" class="ui-button secondary" style="margin-bottom:0;"><svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:middle;margin-right:5px" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1m0-13.4-2.1 2.1m-9.2 9.2-2.1 2.1" stroke-linecap="round"/></svg>설정</button>
             </div>
-            <div class="lobby-prompt"><span class="prompt-dot"></span> 준비가 되었다면 여정을 시작하세요</div>
+            <div class="lobby-prompt" id="lobbyPrompt"><span class="prompt-dot"></span><span id="lobbyPromptMessage">준비가 되었다면 여정을 시작하세요</span></div>
           </section>
           <section class="lobby-rank-column" aria-label="명예의 전당">
             <div id="leaderboardDisplay" class="leaderboard-box">
@@ -1673,6 +1835,31 @@
               <span id="deathVolumeText" style="font-size: 16px; width: 50px; text-align: right;">50%</span>
             </div>
           </div>
+
+          <div class="attempt-settings-panel">
+            <div class="attempt-admin-row">
+              <div class="attempt-admin-access">
+                <div class="attempt-settings-title">관리자 전용</div>
+                <div class="attempt-admin-entry">
+                  <input id="attemptAdminPassword" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="접근 코드" placeholder="">
+                  <button id="unlockAttemptSettingsBtn" class="attempt-admin-button" type="button">확인</button>
+                </div>
+              </div>
+            </div>
+            <div id="attemptAdminControls" class="hidden">
+              <div class="attempt-admin-row">
+                <label for="remainingAttemptsInput">남은 횟수 설정</label>
+                <div class="attempt-admin-entry">
+                  <input id="remainingAttemptsInput" type="number" min="0" max="999999" step="1" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="0">
+                  <span class="attempt-admin-unit">회</span>
+                </div>
+              </div>
+              <div class="attempt-admin-actions">
+                <button id="saveRemainingAttemptsBtn" class="attempt-admin-button" type="button">횟수 저장</button>
+              </div>
+            </div>
+            <p id="attemptSettingsMessage" class="attempt-admin-message" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
       <div style="display: flex; gap: 14px; margin-top: 14px;">
@@ -1697,7 +1884,7 @@
       <h1>여정 종료</h1>
       <p id="finalScoreText" style="font-size: clamp(20px, 3.2cqmin, 30px); font-weight: bold; color: #ffe600; margin-bottom: 18px;">달성한 점수 : 0</p>
       <div id="recordSection">
-        <input type="text" id="playerName" placeholder="이름 입력 (최대 8자)" maxlength="8" autocomplete="off">
+        <input type="text" id="playerName" placeholder="이름 입력 (최대 8자)" maxlength="8" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         <button id="saveScoreBtn" class="ui-button" style="margin-bottom: 0;">기록 저장</button>
         <button id="skipSaveBtn" class="ui-button secondary" style="margin-bottom: 0;">저장 안함</button>
       </div>
@@ -1752,6 +1939,25 @@
     const playerNameInput = document.getElementById('playerName');
     const saveScoreBtn = document.getElementById('saveScoreBtn');
     const skipSaveBtn = document.getElementById('skipSaveBtn');
+    const REMAINING_ATTEMPTS_STORAGE_KEY = 'samanico_remaining_attempts_v1';
+    const ATTEMPT_ADMIN_PASSWORD = '1225';
+
+    function readRemainingAttempts() {
+      try {
+        const saved = localStorage.getItem(REMAINING_ATTEMPTS_STORAGE_KEY);
+        if (saved === null || String(saved).trim() === '') return 0;
+        const parsed = Number(saved);
+        if (!Number.isFinite(parsed) || parsed <= 0) return 0;
+        return Math.min(999999, Math.floor(parsed));
+      } catch (error) {
+        console.warn('남은 횟수를 불러오지 못했습니다:', error);
+        return 0;
+      }
+    }
+
+    let remainingAttempts = readRemainingAttempts();
+    let attemptSettingsUnlocked = false;
+
     let gameState = 'START';
     let animationId;
     // ESC 확인창이 열려 있는 동안 이전 게임 상태를 보존하고 게임 루프를 완전히 정지합니다.
@@ -2279,6 +2485,7 @@
     settingsBtn.addEventListener('touchstart', (e) => e.stopPropagation());
     settingsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      lockAttemptSettings();
       updateRebindButtonsUI();
       startScreen.classList.add('hidden');
       settingsScreen.classList.remove('hidden');
@@ -2290,6 +2497,7 @@
       rebindingAction = null;
       updateRebindButtonsUI();
       updateControlInfoUI();
+      lockAttemptSettings();
       settingsScreen.classList.add('hidden');
       startScreen.classList.remove('hidden');
     });
@@ -2323,6 +2531,123 @@
       slider.addEventListener('mousedown', (e) => e.stopPropagation());
       slider.addEventListener('touchstart', (e) => e.stopPropagation());
       slider.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    const remainingAttemptsDisplay = document.getElementById('remainingAttemptsDisplay');
+    const remainingAttemptsValue = document.getElementById('remainingAttemptsValue');
+    const lobbyPrompt = document.getElementById('lobbyPrompt');
+    const lobbyPromptMessage = document.getElementById('lobbyPromptMessage');
+    const attemptAdminPasswordInput = document.getElementById('attemptAdminPassword');
+    const unlockAttemptSettingsBtn = document.getElementById('unlockAttemptSettingsBtn');
+    const attemptAdminControls = document.getElementById('attemptAdminControls');
+    const remainingAttemptsInput = document.getElementById('remainingAttemptsInput');
+    const saveRemainingAttemptsBtn = document.getElementById('saveRemainingAttemptsBtn');
+    const attemptSettingsMessage = document.getElementById('attemptSettingsMessage');
+
+    // 이 게임의 직접 입력란에서 브라우저 자동완성·맞춤법·외부 비밀번호 관리자의
+    // 자동 입력 제안을 최대한 억제합니다. 게임 동작에 필요한 입력/키보드는 유지합니다.
+    [attemptAdminPasswordInput, remainingAttemptsInput, playerNameInput].forEach((input) => {
+      if (!input) return;
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('autocorrect', 'off');
+      input.setAttribute('autocapitalize', 'off');
+      input.setAttribute('spellcheck', 'false');
+      input.setAttribute('data-lpignore', 'true');
+      input.setAttribute('data-1p-ignore', 'true');
+      input.setAttribute('data-bwignore', 'true');
+      input.setAttribute('data-form-type', 'other');
+    });
+
+    function saveRemainingAttemptsToStorage() {
+      try {
+        localStorage.setItem(REMAINING_ATTEMPTS_STORAGE_KEY, String(remainingAttempts));
+        return true;
+      } catch (error) {
+        console.warn('남은 횟수를 저장하지 못했습니다:', error);
+        return false;
+      }
+    }
+
+    function updateRemainingAttemptsUI() {
+      if (remainingAttemptsValue) remainingAttemptsValue.textContent = String(remainingAttempts);
+      if (remainingAttemptsDisplay) {
+        remainingAttemptsDisplay.classList.toggle('is-empty', remainingAttempts <= 0);
+        remainingAttemptsDisplay.setAttribute('aria-label', `남은 게임 횟수 ${remainingAttempts}회`);
+      }
+      if (lobbyPrompt && lobbyPromptMessage) {
+        const isEmpty = remainingAttempts <= 0;
+        lobbyPrompt.classList.toggle('is-empty', isEmpty);
+        lobbyPromptMessage.textContent = '준비가 되었다면 여정을 시작하세요';
+      }
+    }
+
+    function lockAttemptSettings() {
+      attemptSettingsUnlocked = false;
+      if (attemptAdminControls) attemptAdminControls.classList.add('hidden');
+      if (attemptAdminPasswordInput) attemptAdminPasswordInput.value = '';
+      if (remainingAttemptsInput) remainingAttemptsInput.value = String(remainingAttempts);
+      if (attemptSettingsMessage) attemptSettingsMessage.textContent = '';
+    }
+
+    unlockAttemptSettingsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (attemptAdminPasswordInput.value.trim() !== ATTEMPT_ADMIN_PASSWORD) {
+        attemptSettingsUnlocked = false;
+        attemptAdminControls.classList.add('hidden');
+        attemptAdminPasswordInput.value = '';
+        attemptSettingsMessage.textContent = '확인할 수 없습니다.';
+        attemptAdminPasswordInput.focus();
+        return;
+      }
+
+      attemptSettingsUnlocked = true;
+      remainingAttemptsInput.value = String(remainingAttempts);
+      attemptAdminControls.classList.remove('hidden');
+      attemptAdminPasswordInput.value = '';
+      attemptSettingsMessage.textContent = '';
+    });
+
+    saveRemainingAttemptsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!attemptSettingsUnlocked) {
+        attemptSettingsMessage.textContent = '확인할 수 없습니다.';
+        return;
+      }
+
+      // 입력란을 비운 채 저장하면 자동으로 0회가 됩니다.
+      const rawValue = remainingAttemptsInput.value.trim();
+      const parsedValue = rawValue === '' ? 0 : Number(rawValue);
+      if (!Number.isFinite(parsedValue) || parsedValue < 0) {
+        attemptSettingsMessage.textContent = '입력값을 확인해 주세요.';
+        return;
+      }
+
+      remainingAttempts = Math.min(999999, Math.floor(parsedValue));
+      const stored = saveRemainingAttemptsToStorage();
+      updateRemainingAttemptsUI();
+      remainingAttemptsInput.value = String(remainingAttempts);
+      attemptSettingsMessage.textContent = stored ? '저장 완료.' : '저장하지 못했습니다.';
+    });
+
+    attemptAdminPasswordInput.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        unlockAttemptSettingsBtn.click();
+      }
+    });
+    remainingAttemptsInput.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveRemainingAttemptsBtn.click();
+      }
+    });
+    [attemptAdminPasswordInput, remainingAttemptsInput, unlockAttemptSettingsBtn, saveRemainingAttemptsBtn].forEach((element) => {
+      element.addEventListener('mousedown', (e) => e.stopPropagation());
+      element.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
     });
 
     function setupVolumeSlider(id, key) {
@@ -3998,10 +4323,23 @@
     });
 
     function startGame() {
+      // 게임 시작 함수가 중복 호출되어도 한 번의 플레이에서 횟수가 여러 번 차감되지 않게 합니다.
+      if (gameState !== 'START') return;
       pausedGameState = null;
       if (!characterDesignScreen.classList.contains('hidden')) return;
       if (gameState === 'GAMEOVER' && recordSection.style.display !== 'none' && recordSection.style.display !== '') return;
       if (!howToPlayScreen.classList.contains('hidden') || !settingsScreen.classList.contains('hidden') || !globalNoticeScreen.classList.contains('hidden')) return;
+      if (remainingAttempts <= 0) {
+        updateRemainingAttemptsUI();
+        if (lobbyPromptMessage) lobbyPromptMessage.textContent = '준비가 되었다면 여정을 시작하세요';
+        return;
+      }
+
+      // 시작이 확정된 순간에만 1회를 차감하고 새로고침 후에도 유지합니다.
+      remainingAttempts = Math.max(0, remainingAttempts - 1);
+      saveRemainingAttemptsToStorage();
+      updateRemainingAttemptsUI();
+
       initAudio();
       startBGM();
       gameState = 'PLAYING';
@@ -4277,6 +4615,8 @@
     });
     updateRebindButtonsUI();
     updateControlInfoUI();
+    updateRemainingAttemptsUI();
+    lockAttemptSettings();
     resizeGame();
     initDunes();
     loadLeaderboard();
