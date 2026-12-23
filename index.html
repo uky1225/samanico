@@ -1068,6 +1068,11 @@
       border-color: #e6b77d;
       box-shadow: 0 0 0 2px rgba(230,183,125,.14);
     }
+    /* 관리자 접근 코드는 브라우저 비밀번호 저장 감지를 피하도록 일반 텍스트 입력으로 처리하고 화면에서는 가립니다. */
+    #settingsScreen #attemptAdminCode {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
     #settingsScreen .attempt-admin-unit {
       color: #d8c4a8;
       font-size: 13px;
@@ -1841,7 +1846,7 @@
               <div class="attempt-admin-access">
                 <div class="attempt-settings-title">관리자 전용</div>
                 <div class="attempt-admin-entry">
-                  <input id="attemptAdminPassword" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="접근 코드" placeholder="">
+                  <input id="attemptAdminCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="접근 코드" placeholder="">
                   <button id="unlockAttemptSettingsBtn" class="attempt-admin-button" type="button">확인</button>
                 </div>
               </div>
@@ -2537,7 +2542,7 @@
     const remainingAttemptsValue = document.getElementById('remainingAttemptsValue');
     const lobbyPrompt = document.getElementById('lobbyPrompt');
     const lobbyPromptMessage = document.getElementById('lobbyPromptMessage');
-    const attemptAdminPasswordInput = document.getElementById('attemptAdminPassword');
+    const attemptAdminPasswordInput = document.getElementById('attemptAdminCode');
     const unlockAttemptSettingsBtn = document.getElementById('unlockAttemptSettingsBtn');
     const attemptAdminControls = document.getElementById('attemptAdminControls');
     const remainingAttemptsInput = document.getElementById('remainingAttemptsInput');
